@@ -7,7 +7,7 @@
 **فاطمة نور (FN)**
 
 - LinkedIn: https://www.linkedin.com/in/fatma-nour-ai-trainer
-- الموقع المتوقع بعد النشر: https://fatoomnoour.github.io/port-said-day-trip/
+- الموقع المتوقع بعد النشر: https://fatoomnoour.github.io/-port-said_trip/
 
 > ملحوظة: إذا تغيّر اسم المستودع أو أُضيف نطاق مخصص، حدّث الروابط المطلقة في `index.html` و`robots.txt` و`sitemap.xml` و`llms.txt`.
 

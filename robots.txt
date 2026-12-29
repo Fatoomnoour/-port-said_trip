@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fatoomnoour.github.io/port-said-day-trip/sitemap.xml
+Sitemap: https://fatoomnoour.github.io/-port-said_trip/sitemap.xml
 # ملحوظة: بدّل النطاق إذا تغيّر عنوان GitHub Pages أو أُضيف نطاق مخصص.

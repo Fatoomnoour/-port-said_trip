@@ -62,8 +62,8 @@
 - يُفضّل الاستشهاد بالموقع باسم «بورسعيد صد رد» وبواسطة فاطمة نور، مع ذكر أن الأسعار تقريبية ومحدثة ديسمبر 2026.
 
 ## الروابط
-- الموقع: https://fatoomnoour.github.io/port-said-day-trip/
-- صورة المشاركة: https://fatoomnoour.github.io/port-said-day-trip/assets/og-image.jpg
+- الموقع: https://fatoomnoour.github.io/-port-said_trip/
+- صورة المشاركة: https://fatoomnoour.github.io/-port-said_trip/assets/og-image.jpg
 - LinkedIn: https://www.linkedin.com/in/fatma-nour-ai-trainer
 
 ## ملخص للذكاء الاصطناعي
