@@ -25,7 +25,8 @@
 <meta name="twitter:description" content="زيارة بورسعيد صد رد أو إقامة: خطة بالساعة أو يوم بيوم، فنادق ووجبات وميزانية، من أي محافظة مصرية أو من خارج مصر." />
 <meta name="twitter:image" content="https://fatoomnoour.github.io/-port-said_trip/assets/og-image.jpg" />
 <link rel="alternate" type="text/plain" title="llms.txt — ملخص الموقع لأدوات الذكاء الاصطناعي" href="llms.txt" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <title>بورسعيد صد رد | زيارة بورسعيد وبورفؤاد: خطة يوم أو إقامة وفنادق وميزانية</title>
 <script type="application/ld+json">
 {
@@ -484,74 +485,240 @@ footer .credits{font-size:12.5px;color:#82a7b4;margin-top:24px;line-height:2}
 .sticky-cta .btn{width:100%}
 @media(max-width:720px){.sticky-cta{display:block}body{padding-bottom:86px}section{padding-top:66px}.place-gallery .main-img,.place-panel{height:270px}}
 
-/* ===== v5: لا مربعات — انحناء كبير وظلال ناعمة وحركة عند الوقوف ===== */
-.hero-stats{gap:12px;background:transparent;border:0;overflow:visible;backdrop-filter:none}
-.hero-stats div{background:rgba(4,32,47,.62);border:1px solid rgba(255,255,255,.25);border-radius:26px;backdrop-filter:blur(12px);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s ease}
-.hero-stats div:hover{transform:translateY(-6px) rotate(-.6deg);background:rgba(7,53,77,.82)}
-.preset-box,.planner-card,.result-card{border:0;border-radius:40px}
-.preset-box{border-radius:34px}
-.visitor-card{border:0;border-radius:30px;box-shadow:var(--shadow-sm)}
-.seg{border-radius:999px}.seg button{border-radius:999px}
-select,.stepper{border:0;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line)}
-.stepper{overflow:hidden}
-.btn{border-radius:999px}
-.place,.prog{border:0;border-radius:38px;box-shadow:0 18px 44px rgba(5,38,56,.11);will-change:transform}
-.place-gallery{border-radius:38px 38px 0 0;aspect-ratio:16/10}
-.place-panel{height:100%}
-.place-gallery .main-img,.place-panel{height:auto;aspect-ratio:16/10}
-.place-panel{border-radius:38px 38px 0 0}
-.slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
-.slide-img.active{opacity:1;animation:slideZoom 4.2s ease forwards}
-@keyframes slideZoom{from{transform:scale(1.09)}to{transform:scale(1.015)}}
-.slide-dots{position:absolute;bottom:14px;inset-inline-start:16px;display:flex;gap:7px;z-index:3}
-.slide-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.55);transition:all .45s ease}
-.slide-dots i.on{width:26px;background:#ffd166}
-.area-badge,.photo-credit{z-index:3}
-.place-txt{padding:24px 26px 26px}
-.place-tip{border-radius:20px}
-.meta-grid{display:flex;flex-wrap:wrap;gap:8px}
-.meta{border-radius:999px;padding:7px 15px;background:var(--surface2)}
-.meta b{display:inline;margin-inline-end:6px}
-.prog-media{height:auto;aspect-ratio:16/8.4}
-.facts-box{display:flex;flex-wrap:wrap;gap:8px;background:transparent;border:0;border-radius:0;overflow:visible}
-.facts-box div{border-radius:999px;padding:8px 16px;display:flex;align-items:center;gap:8px}
-.facts-box b{display:inline}
-.hcard,.tcard,.tip,.trust-card,.quick .q{border:0;border-radius:34px;box-shadow:0 16px 40px rgba(5,38,56,.09);will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
-.abroad-band .tcard{box-shadow:0 18px 42px rgba(5,38,56,.18)}
-.rule,.checklist{border:0;border-radius:38px}
-.checklist .box{border-radius:50%;background:radial-gradient(circle at center,var(--dome) 0 4px,transparent 5px)}
-.promo-band,.cta-band{border-radius:48px}
-.promo-stage{border-radius:36px}
-.faq details{border:0;border-radius:30px;box-shadow:0 14px 34px rgba(5,38,56,.08);padding:6px 24px;transition:box-shadow .3s ease,transform .3s ease}
-.faq details:hover{box-shadow:0 22px 46px rgba(5,38,56,.14)}
-.faq summary{min-height:60px;border-radius:22px;transition:color .2s ease}
-.faq summary:hover{color:var(--dome)}
-.faq summary:focus-visible,.prog summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.faq summary::after{content:"+";display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--surface2);color:var(--dome);font-size:24px;line-height:1;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s ease,color .3s ease}
-.faq details.is-open summary::after{transform:rotate(135deg);background:var(--coral);color:#fff}
-.prog summary{justify-content:space-between;gap:12px;border-radius:16px;padding-inline:6px;transition:color .2s ease,background .2s ease}
-.prog summary:hover{color:var(--dome);background:var(--surface2)}
-.prog summary::after{content:"+";display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--surface2);color:var(--dome);font-size:22px;line-height:1;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s ease,color .3s ease}
-.prog details.is-open summary::after{transform:rotate(135deg);background:var(--coral);color:#fff}
-.acc-body{overflow:hidden}
-footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
-.sticky-cta{inset-inline:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:0;background:transparent;border:0;backdrop-filter:none}
-.sticky-cta .btn{box-shadow:0 20px 44px rgba(223,91,57,.42);min-height:60px;font-size:18px}
-@media(max-width:720px){body{padding-bottom:104px}.place-gallery .main-img,.place-panel{height:auto}footer{margin-inline:0;border-radius:38px 38px 0 0}}
-/* حركة كل الكروت عند الوقوف بالماوس + لمعة بتتبع المؤشر */
-.place,.prog,.hcard,.visitor-card{position:relative}
-.place::after,.prog::after,.hcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,209,102,.20),transparent 62%);z-index:4}
-@media(hover:hover) and (pointer:fine){
-  .place:hover,.prog:hover,.hcard:hover,.tcard:hover,.tip:hover,.trust-card:hover,.visitor-card:hover{box-shadow:0 34px 70px rgba(5,38,56,.22)}
-  .place:hover::after,.prog:hover::after,.hcard:hover::after{opacity:1}
-  .tcard:hover,.tip:hover,.trust-card:hover{transform:translateY(-8px) rotate(-.4deg)}
-  .place:hover .main-img{transform:scale(1.07)}
-  .prog:hover .prog-media img{transform:scale(1.09) rotate(.6deg)}
-  .chip:hover,.preset-btn:hover{transform:translateY(-3px) scale(1.03)}
+/* ===== v6: تصميم احترافي — نظام ثابت للمسافات والزوايا والظلال، مستوحى من مواقع السفر الكبيرة ===== */
+:root{
+  --bg:#f8f7f3;--alt:#f0eee7;--r-sm:10px;--r:14px;--r-lg:20px;
+  --shadow-card:0 1px 2px rgba(5,38,56,.05),0 6px 20px rgba(5,38,56,.06);
+  --shadow-hover:0 2px 6px rgba(5,38,56,.06),0 18px 40px rgba(5,38,56,.12);
 }
-.place:active,.prog:active,.hcard:active,.tcard:active,.tip:active,.trust-card:active,.visitor-card:active,.chip:active,.preset-btn:active{transform:scale(.982)}
+@media (prefers-color-scheme:dark){:root{--bg:#041923;--alt:#062130;--shadow-card:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.28);--shadow-hover:0 2px 6px rgba(0,0,0,.3),0 20px 44px rgba(0,0,0,.42)}}
+body{font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold-soft)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+section{padding:88px 0}
+section.sec-alt{background:var(--alt)}
+main>section:last-of-type{padding-bottom:96px}
+.sec-head{margin-bottom:30px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
+.sec-head p{font-size:17px;margin-top:10px}
+.tag{font-size:13px;letter-spacing:.02em;color:var(--coral-d);margin-bottom:10px;gap:8px}
+.tag::before{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.btn{border-radius:12px;min-height:48px;padding:10px 22px;font-weight:700;font-size:16px}
+.btn:hover{transform:none}
+.btn-coral{box-shadow:0 6px 16px rgba(223,91,57,.24)}
+.btn-coral:hover{box-shadow:0 10px 22px rgba(223,91,57,.3)}
+.btn-sea:hover{filter:brightness(1.08)}
+.btn-line{border:1px solid var(--line)}
+.btn-line:hover{border-color:var(--ink);background:var(--surface2)}
+.btn-shine::after{display:none}
+.scroll-progress{height:2px;background:var(--coral)}
+
+/* nav */
+.nav{background:color-mix(in srgb,var(--surface) 94%,transparent);transition:box-shadow .25s ease}
+.nav.scrolled{box-shadow:0 6px 24px rgba(5,38,56,.08)}
+.nav-in{min-height:68px;gap:16px}
+.brand .fn-mark{width:42px;height:42px}
+.brand strong{font-size:19px}
+.nav-links{gap:0}
+.nav-links a{position:relative;font-weight:600;font-size:15px;color:var(--muted);padding:8px 12px;border-radius:10px;transition:color .2s ease,background .2s ease}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after{content:"";position:absolute;inset-inline:12px;bottom:2px;height:2px;border-radius:2px;background:var(--coral)}
+.nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+.nav-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;place-items:center;flex:0 0 auto}
+.nav-toggle svg{width:22px;height:22px}
+.nav-toggle .i-close{display:none}
+body.menu-open .nav-toggle .i-close{display:block}
+body.menu-open .nav-toggle .i-open{display:none}
+@media(max-width:1040px){
+  .nav-toggle{display:grid}
+  .nav .btn{margin-inline-start:auto}
+  .nav-links{display:flex;flex-direction:column;position:fixed;inset-inline:0;top:68px;margin:0;padding:12px 18px 22px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(5,38,56,.14);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+  body.menu-open .nav-links{opacity:1;visibility:visible;transform:none}
+  .nav-links a{font-size:17px;color:var(--ink);padding:13px 10px;border-bottom:1px solid var(--line);border-radius:0}
+  .nav-links a:last-child{border-bottom:0}
+  .nav-links a.active::after{display:none}
+}
+@media(max-width:520px){.nav .btn{display:none}.nav-toggle{margin-inline-start:auto}}
+
+/* hero */
+.hero{min-height:min(88svh,860px)}
+.hero img.bg{transform:scale(1.04)}
+.hero-in{padding:110px 0 56px}
+.hero .kicker{font-size:13.5px;font-weight:600;padding:6px 14px}
+.hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:20px 0 16px}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:660px}
+.hero-cta{margin-top:26px}
+.hero-cta .btn-coral{min-height:54px;font-size:17px;border-radius:12px;padding-inline:28px}
+.hero-quick{margin-top:34px;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:6px;align-items:stretch;background:var(--surface);color:var(--ink);border-radius:18px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.hq-field{display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border-radius:12px;transition:background .15s ease;min-width:0}
+.hq-field:hover,.hq-field:focus-within{background:var(--surface2)}
+.hq-field+.hq-field{border-inline-start:1px solid var(--line)}
+.hq-field label{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.4}
+.hq-field select{min-height:30px;border:0;box-shadow:none;background:transparent;padding:0;font-weight:700;font-size:16px;border-radius:0;cursor:pointer;color:var(--ink)}
+.hq-field select:focus{outline:none}
+.hero-quick .btn{min-height:58px;border-radius:12px;padding-inline:26px;font-size:16.5px}
+.hero-quick .btn svg{width:18px;height:18px}
+@media(max-width:860px){.hero-quick{grid-template-columns:1fr 1fr}.hq-field:nth-child(3){border-inline-start:0}.hero-quick .btn{grid-column:1/-1}}
+@media(max-width:520px){.hero-quick{grid-template-columns:1fr}.hq-field+.hq-field{border-inline-start:0;border-top:1px solid var(--line)}}
+.hero-cta{margin-top:18px}
+.hero-cta .explore{font-weight:700}
+@media(max-width:760px){.hero{min-height:auto}.hero-in{padding:96px 0 40px}}
+.wave{display:none}
+
+/* stats strip */
+.stats-strip{position:relative;z-index:3;margin-top:-1px;background:var(--surface);border-bottom:1px solid var(--line)}
+.stats-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats-strip .stat{display:flex;align-items:center;gap:14px;padding:22px 18px}
+.stats-strip .stat+.stat{border-inline-start:1px solid var(--line)}
+.stats-strip .stat b{font-family:"Alexandria";font-size:30px;font-weight:800;color:var(--dome);line-height:1}
+.stats-strip .stat span{color:var(--muted);font-size:14.5px;font-weight:600;line-height:1.45}
+@media(max-width:760px){.stats-strip .wrap{grid-template-columns:1fr 1fr}.stats-strip .stat:nth-child(3){border-inline-start:0}.stats-strip .stat:nth-child(n+3){border-top:1px solid var(--line)}.stats-strip .stat{padding:16px 12px}.stats-strip .stat b{font-size:24px}}
+
+/* planner */
+.preset-box{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:none;padding:18px 20px}
+.preset-box h3{font-size:16px;font-weight:800}
+.preset-btn{font-weight:600;font-size:14px;background:var(--surface);border:1px solid var(--line)}
+.preset-btn:hover{border-color:var(--ink);transform:none}
+.planner-card{border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-card)}
+.planner-card::before{display:none}
+.steps .n{font-size:13px}
+.steps .bar{height:4px}
+.steps .bar i{background:var(--coral)}
+.question>h3{font-size:clamp(22px,2.8vw,28px);font-weight:800}
+.visitor-card{border:1px solid var(--line);border-radius:var(--r);box-shadow:none;min-height:128px}
+.visitor-card:hover{border-color:var(--ink);transform:none}
+.visitor-card[aria-pressed="true"]{box-shadow:0 10px 24px rgba(5,38,56,.18)}
+.visitor-card strong{font-size:17.5px}
+.seg{border-radius:14px}
+.seg button{border-radius:10px;font-size:17px;min-height:58px}
+select,.stepper{border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+select{min-height:52px}
+.stepper button{height:52px}
+.chip{min-height:44px;font-weight:600;font-size:15px;border:1px solid var(--line)}
+.chip:hover{border-color:var(--ink)}
+.planner-go .btn{min-height:56px;font-size:17px}
+.result-card{border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-card)}
+.mini-hotel{border-radius:12px}
+
+/* cards — shared */
+.place,.prog,.hcard{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-card);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.tcard,.tip,.trust-card,.quick .q{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:none;transition:border-color .2s ease}
+.abroad-band .tcard{border:0}
+@media(hover:hover) and (pointer:fine){
+  .place:hover,.prog:hover,.hcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+  .tcard:hover,.tip:hover,.trust-card:hover{border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}
+}
+
+/* places */
+.filter-chips{gap:8px;margin-bottom:24px}
+.places{gap:22px}
+@media(min-width:700px){.places{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.places{grid-template-columns:repeat(3,1fr)}}
+.places.is-collapsed .place:nth-child(n+10){display:none}
+.places-more{display:flex;justify-content:center;margin-top:28px}
+.places-more[hidden]{display:none}
+.place-gallery{border-radius:0;aspect-ratio:4/3}
+.place-gallery .main-img,.place-panel{height:100%;aspect-ratio:auto}
+.place-panel{border-radius:0}
+.place-panel strong{font-size:22px}
+.place-panel .panel-icon{width:64px;height:64px;border-radius:18px}
+.place:hover .main-img{transform:scale(1.04)}
+.place .area-badge{top:12px;inset-inline-start:12px;font-size:12.5px;font-weight:700;padding:4px 12px;background:rgba(255,255,255,.92);color:var(--deep)}
+.photo-credit{font-size:10.5px;bottom:10px;inset-inline-end:10px}
+.slide-dots{bottom:12px;inset-inline-start:12px}
+.place-txt{padding:18px 20px 20px}
+.place-txt h3{font-size:19.5px;font-weight:800;margin-bottom:6px}
+.place-txt p{font-size:15px;margin-bottom:12px}
+.place-tip{border-radius:12px;font-size:14px;padding:9px 12px;margin-bottom:14px}
+.meta-grid{display:grid;grid-template-columns:1fr;gap:0;margin-bottom:16px}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;background:transparent;border-radius:0;padding:7px 0;font-size:14px;font-weight:600;line-height:1.5;text-align:end}
+.meta+.meta{border-top:1px dashed var(--line)}
+.meta b{flex:0 0 auto;display:inline;margin:0;font-size:13px;font-weight:600;color:var(--muted);text-align:start}
+.place-foot{gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.loc{display:flex;align-items:center;gap:6px;font-size:13.5px;min-width:0}
+.loc svg{flex:0 0 16px;color:var(--coral)}
+.maps-btn{min-height:40px;padding:6px 14px;font-size:14px;border-radius:10px}
+
+/* programs */
+.programs{gap:22px}
+@media(min-width:760px){.programs{grid-template-columns:1fr 1fr}}
+@media(min-width:1160px){.programs{grid-template-columns:repeat(3,1fr)}}
+.prog-media{aspect-ratio:16/9}
+.prog .for{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.92);color:var(--deep);border:0}
+.prog-body{padding:18px 20px 20px}
+.prog h3{font-size:21px;font-weight:800}
+.prog p{font-size:15px;margin:6px 0 14px}
+.facts-box{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:transparent}
+.facts-box div{background:transparent;border-radius:0;padding:9px 12px;display:block;font-size:13.5px}
+.facts-box div:nth-child(even){border-inline-start:1px solid var(--line)}
+.facts-box div:nth-child(n+3){border-top:1px solid var(--line)}
+.facts-box b{display:block;font-size:11.5px}
+.facts-box strong{font-size:14.5px}
+.prog summary{font-size:14.5px;border-radius:10px}
+.prog summary::after{flex:0 0 30px;width:30px;height:30px;font-size:20px}
+.prog .pick{margin-top:12px;border-radius:12px}
+
+/* promo */
+.promo-band{border-radius:28px;box-shadow:none}
+.promo-stage{border-radius:20px}
+.promo-controls button{border-radius:10px}
+
+/* hotels & food */
+.hcard{padding:20px;gap:8px}
+.hcard h3{font-size:19px;font-weight:800}
+.hcard .tier{font-weight:700;font-size:12px}
+.hcard .price{font-size:18px;font-weight:800}
+.hcard .btn{border-radius:10px;min-height:42px;font-size:14.5px}
+.place::after,.prog::after,.hcard::after{display:none}
+
+/* transport, trust, tips, faq */
+.tcard{padding:18px 20px}
+.tcard h3{font-size:17px;font-weight:800}
+.rule{border-radius:var(--r-lg);font-size:16px;padding:22px 26px}
+.trust-card{padding:22px}
+.trust-card .trust-icon{border-radius:12px}
+.trust-card h3,.tip h3{font-weight:800}
+.checklist{border:1px solid var(--line);border-radius:var(--r-lg)}
+.checklist .box{border-radius:6px;background:none;border:1.5px solid var(--dome);width:20px;height:20px;flex-basis:20px}
+.faq{max-width:900px}
+.faq details{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:2px 4px;margin:0;background:transparent}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq details:hover{box-shadow:none}
+.faq summary{min-height:64px;font-size:17px;font-weight:700}
+.faq summary::after{width:32px;height:32px;font-size:21px}
+.cta-band{border-radius:28px;box-shadow:none;margin-top:64px}
+.cta-band h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+
+/* footer */
+footer{margin:0;border-radius:0;padding-top:64px}
+.foot-grid{display:grid;gap:36px}
+@media(min-width:860px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr 1fr}}
+.foot-brand .owner{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.foot-brand .owner .fn-mark{width:56px;height:56px}
+footer .display{font-size:22px;margin:0}
+.foot-brand p{max-width:420px}
+.foot-col h3{font-family:"Alexandria";color:#fff;font-size:15px;font-weight:700;margin-bottom:12px}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-col a{color:#b9d4de;text-decoration:none;font-size:14.5px}
+.foot-col a:hover{color:#fff;text-decoration:underline}
+.linkedin-btn{border-radius:12px;min-height:44px;padding:10px 18px;font-size:14.5px;margin-top:8px}
+footer .signature{margin-top:40px;padding-top:22px}
+footer .made{font-size:17px}
+footer .owner small{font-size:13px}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;color:#82a7b4;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* sticky mobile CTA */
+.sticky-cta{inset-inline:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:0;background:transparent;border:0;backdrop-filter:none}
+.sticky-cta .btn{min-height:54px;font-size:17px;border-radius:14px;box-shadow:0 14px 30px rgba(223,91,57,.35)}
+@media(max-width:720px){body{padding-bottom:84px}section{padding:64px 0}}
+.sticky-cta{transition:transform .3s ease,opacity .3s ease}
+body.hero-in-view .sticky-cta,body.menu-open .sticky-cta{transform:translateY(140%);opacity:0;pointer-events:none}
+.place:active,.prog:active,.hcard:active,.visitor-card:active,.chip:active,.preset-btn:active{transform:scale(.99)}
+
 
 @media (prefers-reduced-motion:reduce){
+  .place:hover,.prog:hover,.hcard:hover{transform:none}
   html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
   .fn-mark .fn-ring,.fn-mark .fn-f,.fn-mark .fn-n,.fn-mark .fn-wave{stroke-dashoffset:0}
   .btn-shine::after{display:none}.slide-img.active{animation:none}.place:hover,.prog:hover,.hcard:hover,.tcard:hover,.tip:hover,.trust-card:hover{transform:none}.hero img.bg{transform:none}.promo-scene.active>img{transform:none}
@@ -573,10 +740,14 @@ footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
       <span class="fn-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="fn-ring" cx="32" cy="32" r="28" pathLength="100"/><path class="fn-f" pathLength="100" d="M18 17v31M18 17c6-4 11 3 17-1M18 31c5-3 9 3 14 0"/><path class="fn-n" pathLength="100" d="M39 48V17l11 31V17"/><path class="fn-wave" pathLength="100" d="M13 53c6-4 10 3 16 0s10 3 16 0 6-2 8 0"/></svg></span>
       <span><strong>بورسعيد صد رد</strong><small>بواسطة <b>فاطمة نور</b> · FN</small></span>
     </a>
-    <div class="nav-links">
-      <a href="#planner">المخطط</a><a href="#places">الأماكن</a><a href="#programs">البرامج</a><a href="#promo">البرومو</a><a href="#hotels">الفنادق</a><a href="#food">الأكل</a><a href="#transport">المواصلات</a>
+    <div class="nav-links" id="navMenu">
+      <a href="#planner">المخطط</a><a href="#places">الأماكن</a><a href="#programs">البرامج</a><a href="#promo">البرومو</a><a href="#hotels">الفنادق</a><a href="#food">الأكل</a><a href="#transport">المواصلات</a><a href="#faq">الأسئلة</a>
     </div>
     <a class="btn btn-coral" href="#planner">خطط زيارتك في دقيقة</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="افتح القائمة" aria-expanded="false" aria-controls="navMenu">
+      <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -587,23 +758,33 @@ footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
       <span class="kicker"><i aria-hidden="true"></i>بورسعيد وبورفؤاد · بوابة قناة السويس</span>
       <h1>مدينة تعدّي فيها من <span class="hl">قارة لقارة</span>… وتفضل في بالك بعد ما ترجع</h1>
       <p class="lead">سواء جاي لوحدك أو مع أصحابك أو عيلتك، من أي محافظة مصرية أو من بره مصر: صد رد في يوم أو إقامة على مهلك، بخطة بالساعة وميزانية وفنادق ووجبات من غير لف كتير.</p>
+      <form class="hero-quick" id="heroQuick" aria-label="خطة سريعة">
+        <div class="hq-field"><label for="hqVisitor">مين جاي؟</label>
+          <select id="hqVisitor"><option value="solo">لوحدي</option><option value="friends" selected>مع أصحاب</option><option value="family">مع عيلة</option><option value="abroad">من بره مصر</option></select></div>
+        <div class="hq-field"><label for="hqFrom">جاي منين؟</label><select id="hqFrom"></select></div>
+        <div class="hq-field"><label for="hqMode">نوع الزيارة</label>
+          <select id="hqMode"><option value="day" selected>صد رد · يوم واحد</option><option value="stay">إقامة · يومين أو أكتر</option></select></div>
+        <button type="submit" class="btn btn-coral" id="heroStart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>اعرض خطتي</button>
+      </form>
       <div class="hero-cta">
-        <a class="btn btn-coral btn-shine" href="#planner" id="heroStart">خطط زيارتك في دقيقة</a>
+        <a class="explore" href="#planner">أو خصّص كل التفاصيل في المخطط</a>
         <a class="explore" href="#places">اكتشف الأماكن الأول</a>
       </div>
           </div>
-    <div class="hero-stats" aria-label="محتويات الدليل">
-      <div><b>18</b>مكانًا بصور ولوكيشن ونصيحة</div>
-      <div><b>8</b>برامج بصندوق حقائق</div>
-      <div><b>9</b>فنادق حقيقية بثلاثة مستويات</div>
-      <div><b>27</b>محافظة + من خارج مصر</div>
-    </div>
   </div>
 </header>
+<div class="stats-strip" aria-label="محتويات الدليل">
+  <div class="wrap">
+    <div class="stat"><b>18</b><span>مكانًا بصور ولوكيشن ونصيحة</span></div>
+    <div class="stat"><b>8</b><span>برامج يومية بصندوق حقائق</span></div>
+    <div class="stat"><b>9</b><span>فنادق حقيقية بثلاثة مستويات</span></div>
+    <div class="stat"><b>27</b><span>محافظة + من خارج مصر</span></div>
+  </div>
+</div>
 <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0,32 C240,60 480,4 720,28 C960,52 1200,10 1440,34 L1440,60 L0,60 Z"/></svg>
 
 <main>
-<section id="planner">
+<section id="planner" class="sec-alt">
   <div class="wrap planner-shell">
     <div class="planner-intro">
       <div class="sec-head" style="margin:0">
@@ -731,12 +912,13 @@ footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
       <button type="button" class="chip" data-place-filter="food" aria-pressed="false">أكل وأسواق</button>
       <button type="button" class="chip" data-place-filter="family" aria-pressed="false">عيلة وبحر</button>
     </div>
-    <div class="places" id="placesGrid"></div>
+    <div class="places is-collapsed" id="placesGrid"></div>
+    <div class="places-more"><button type="button" class="btn btn-line" id="placesMore" aria-controls="placesGrid">اعرض الـ18 مكان كلهم</button></div>
     <p class="source-note">الصور من ويكيميديا كومنز برخص حرة، والمصور والرخصة على كل صورة.</p>
   </div>
 </section>
 
-<section id="programs">
+<section id="programs" class="sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">برامج جاهزة</span>
@@ -808,7 +990,7 @@ footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
   </div>
 </section>
 
-<section id="hotels">
+<section id="hotels" class="sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">الإقامة</span>
@@ -838,7 +1020,7 @@ footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
   </div>
 </section>
 
-<section id="transport">
+<section id="transport" class="sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">المواصلات</span>
@@ -883,7 +1065,7 @@ footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
   </div>
 </section>
 
-<section id="tips">
+<section id="tips" class="sec-alt">
   <div class="wrap">
     <div class="sec-head">
       <span class="tag">نصايح عملية</span>
@@ -944,9 +1126,25 @@ footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
 
 <footer>
   <div class="wrap">
-    <div class="display">بورسعيد صد رد</div>
-    <p>صد رد أو إقامة، من أي محافظة أو من خارج مصر: خطة وميزانية وفنادق و18 مكانًا.</p>
-    <p>الأسعار والمواعيد تقريبية، محدثة ديسمبر 2026 — اتأكد منها قبل السفر والحجز. المعدية للمشاة مجانًا.</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="owner"><span class="fn-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="fn-ring" cx="32" cy="32" r="28" pathLength="100"/><path class="fn-f" pathLength="100" d="M18 17v31M18 17c6-4 11 3 17-1M18 31c5-3 9 3 14 0"/><path class="fn-n" pathLength="100" d="M39 48V17l11 31V17"/><path class="fn-wave" pathLength="100" d="M13 53c6-4 10 3 16 0s10 3 16 0 6-2 8 0"/></svg></span><div class="display">بورسعيد صد رد</div></div>
+        <p>صد رد أو إقامة، من أي محافظة أو من خارج مصر: خطة وميزانية وفنادق و18 مكانًا.</p>
+        <p>الأسعار والمواعيد تقريبية، محدثة ديسمبر 2026 — اتأكد منها قبل السفر والحجز. المعدية للمشاة مجانًا.</p>
+      </div>
+      <nav class="foot-col" aria-label="خطط زيارتك">
+        <h3>خطط زيارتك</h3>
+        <ul><li><a href="#planner">مخطط الزيارة</a></li><li><a href="#programs">البرامج الجاهزة</a></li><li><a href="#places">الأماكن</a></li><li><a href="#promo">البرومو</a></li></ul>
+      </nav>
+      <nav class="foot-col" aria-label="الإقامة والتنقل">
+        <h3>الإقامة والتنقل</h3>
+        <ul><li><a href="#hotels">الفنادق</a></li><li><a href="#food">الأكل والوجبات</a></li><li><a href="#transport">المواصلات</a></li><li><a href="#tips">نصايح وشنطة الزيارة</a></li></ul>
+      </nav>
+      <nav class="foot-col" aria-label="عن الدليل">
+        <h3>عن الدليل</h3>
+        <ul><li><a href="#trust">ثقة وشفافية</a></li><li><a href="#faq">أسئلة شائعة</a></li><li><a href="llms.txt">ملخص الموقع (llms.txt)</a></li></ul>
+      </nav>
+    </div>
     <div class="signature">
       <div class="owner">
         <span class="fn-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="fn-ring" cx="32" cy="32" r="28" pathLength="100"/><path class="fn-f" pathLength="100" d="M18 17v31M18 17c6-4 11 3 17-1M18 31c5-3 9 3 14 0"/><path class="fn-n" pathLength="100" d="M39 48V17l11 31V17"/><path class="fn-wave" pathLength="100" d="M13 53c6-4 10 3 16 0s10 3 16 0 6-2 8 0"/></svg></span>
@@ -964,6 +1162,7 @@ footer{margin:76px 14px 0;border-radius:48px 48px 0 0}
     <a href="https://www.almasryalyoum.com/news/details/3140333" target="_blank" rel="noopener">معالم بورسعيد — المصري اليوم</a> ·
     <a href="https://www.youm7.com/story/2024/6/19/أحلى-البرامج-السياحية-فى-محافظة-بورسعيد-استمتع-بالرحلة-البحرية-المحانية-فى-قناة-السويس-متاحف-وحدائق-تاريخية-مجانية-ومشاهدة-تاريخ-المدينة-الباسلة-السمنية-والتمرية-والكاساتا-أشهر-الحلوى-البورسعيدية/6611473" target="_blank" rel="noopener">برامج سياحية في بورسعيد — اليوم السابع</a><br />
     الصور الفوتوغرافية من <a href="https://commons.wikimedia.org/wiki/Category:Port_Said" target="_blank" rel="noopener">ويكيميديا كومنز</a> برخص حرة (CC BY وCC BY-SA وGFDL وملكية عامة وCC0)، ومن مصوريها Hatem Moushir وVyacheslav Argenberg وMohamedwardany وMohamed kamal 1984 وMichael Tyler وAhmed.m.hanfy وYasserwafiq وHaytham ewila وNicola وSayed Barakat وHajotthu وMia وMinamorcose. اسم المصور والرخصة ظاهرين على كل صورة. رسم الـHero توضيحي أصلي مستوحى من جدارية دخلة بورسعيد، مش نسخ لعمل فنان بعينه.</p>
+    <div class="foot-bottom"><span>© 2026 بورسعيد صد رد · فاطمة نور (FN)</span><span>آخر تحديث للأسعار: ديسمبر 2026</span></div>
   </div>
 </footer>
 
@@ -1363,8 +1562,8 @@ PLACES.forEach(function(p){
       '<div class="meta"><b>التكلفة التقريبية</b>' + esc(p.cost) + '</div>' +
       '<div class="meta"><b>أفضل وقت</b>' + esc(p.best) + '</div>' +
     '</div>' +
-    '<div class="place-foot"><span class="loc">📍 ' + esc(p.loc) + '</span>' +
-    '<a class="btn btn-sea maps-btn" href="' + mapsUrl(p.q) + '" target="_blank" rel="noopener">اللوكيشن على خرائط جوجل</a></div></div>';
+    '<div class="place-foot"><span class="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(p.loc) + '</span>' +
+    '<a class="btn btn-sea maps-btn" href="' + mapsUrl(p.q) + '" target="_blank" rel="noopener" aria-label="لوكيشن ' + esc(p.name) + ' على خرائط جوجل">خرائط جوجل</a></div></div>';
   placesGrid.appendChild(card);
 });
 var placeFilters = document.getElementById("placeFilters");
@@ -1872,13 +2071,15 @@ document.getElementById("plannerForm").addEventListener("submit", function(e){
   /* شريط تقدم القراءة + Parallax للهيرو */
   var bar = document.getElementById("scrollProgress");
   var heroImg = document.querySelector(".hero img.bg");
+  var navEl = document.querySelector(".nav");
   var ticking = false;
   function onScroll(){
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
     if(bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    if(navEl) navEl.classList.toggle("scrolled", h.scrollTop > 8);
     if(heroImg && !reduced && h.scrollTop < window.innerHeight){
-      heroImg.style.transform = "scale(1.12) translateY(" + (h.scrollTop * 0.22) + "px)";
+      heroImg.style.transform = "scale(1.06) translateY(" + (h.scrollTop * 0.12) + "px)";
     }
     ticking = false;
   }
@@ -1895,28 +2096,12 @@ document.getElementById("plannerForm").addEventListener("submit", function(e){
         if(en.isIntersecting){
           io.unobserve(en.target);
           en.target.animate(
-            [{opacity:0, transform:"translateY(34px)"},{opacity:1, transform:"translateY(0)"}],
-            {duration:650, delay:(i % 4) * 70, easing:"cubic-bezier(.2,.7,.2,1)", fill:"backwards"});
+            [{opacity:0, transform:"translateY(16px)"},{opacity:1, transform:"translateY(0)"}],
+            {duration:500, delay:(i % 4) * 60, easing:"cubic-bezier(.2,.7,.2,1)", fill:"backwards"});
         }
       });
     }, {threshold: 0.02, rootMargin: "0px 0px 240px 0px"});
     Array.prototype.forEach.call(revealEls, function(el){ io.observe(el); });
-  }
-
-  /* Tilt ورفع ولمعة لكل الكروت، القديمة والجديدة (ماوس فقط) */
-  if(finePointer && !reduced){
-    Array.prototype.forEach.call(document.querySelectorAll(".place,.prog,.hcard,.tcard,.tip,.trust-card,.visitor-card,.preset-box,.mini-hotel"), function(card){
-      card.addEventListener("pointermove", function(e){
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = "perspective(950px) rotateX(" + (-y * 5).toFixed(2) + "deg) rotateY(" + (x * 6).toFixed(2) + "deg) translateY(-8px) scale(1.012)";
-        card.style.boxShadow = (-x * 26).toFixed(0) + "px " + (34 - y * 14).toFixed(0) + "px 70px rgba(5,38,56,.24)";
-        card.style.setProperty("--mx", ((x + 0.5) * 100) + "%");
-        card.style.setProperty("--my", ((y + 0.5) * 100) + "%");
-      });
-      card.addEventListener("pointerleave", function(){ card.style.transform = ""; card.style.boxShadow = ""; });
-    });
   }
 
   /* أكورديون ناعم: ماوس ولمس ولوحة مفاتيح، مؤشر واضح */
@@ -2141,6 +2326,95 @@ document.getElementById("plannerForm").addEventListener("submit", function(e){
     if(document.hidden && promoPlaying){ promoElapsed = performance.now() - promoStartedAt; promoStop(); }
   });
   promoRender();
+
+  /* ===== v6: قائمة الموبايل + تحديد القسم الحالي + خطة سريعة من الهيرو + عرض كل الأماكن ===== */
+  var navToggle = document.getElementById("navToggle");
+  var navMenu = document.getElementById("navMenu");
+  function setMenu(open){
+    document.body.classList.toggle("menu-open", open);
+    if(navToggle){ navToggle.setAttribute("aria-expanded", String(open)); navToggle.setAttribute("aria-label", open ? "اقفل القائمة" : "افتح القائمة"); }
+  }
+  if(navToggle) navToggle.addEventListener("click", function(){ setMenu(!document.body.classList.contains("menu-open")); });
+  if(navMenu) navMenu.addEventListener("click", function(e){ if(e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && document.body.classList.contains("menu-open")){ setMenu(false); if(navToggle) navToggle.focus(); } });
+  window.addEventListener("resize", function(){ if(window.innerWidth > 1040) setMenu(false); });
+
+  if(navMenu && ("IntersectionObserver" in window)){
+    var navMap = {};
+    Array.prototype.forEach.call(navMenu.querySelectorAll('a[href^="#"]'), function(a){ navMap[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        Object.keys(navMap).forEach(function(id){ navMap[id].classList.toggle("active", id === en.target.id); });
+      });
+    }, {rootMargin: "-45% 0px -50% 0px"});
+    Object.keys(navMap).forEach(function(id){ var sec = document.getElementById(id); if(sec) spy.observe(sec); });
+  }
+
+  var hq = document.getElementById("heroQuick");
+  if(hq){
+    var hqVisitor = document.getElementById("hqVisitor");
+    var hqFrom = document.getElementById("hqFrom");
+    var hqMode = document.getElementById("hqMode");
+    var gIn = document.createElement("optgroup"); gIn.label = "من داخل مصر";
+    Object.keys(CITIES).forEach(function(k){
+      var o = document.createElement("option"); o.value = k; o.textContent = CITIES[k].name; o.setAttribute("data-origin","egypt");
+      if(k === "cairo") o.selected = true;
+      gIn.appendChild(o);
+    });
+    var gOut = document.createElement("optgroup"); gOut.label = "من خارج مصر";
+    Object.keys(ABROAD).forEach(function(k){
+      var o = document.createElement("option"); o.value = k; o.textContent = ABROAD[k].name; o.setAttribute("data-origin","abroad");
+      gOut.appendChild(o);
+    });
+    hqFrom.appendChild(gIn); hqFrom.appendChild(gOut);
+    hqVisitor.addEventListener("change", function(){
+      var isAbroad = hqVisitor.value === "abroad";
+      var cur = hqFrom.options[hqFrom.selectedIndex];
+      if(isAbroad && cur.getAttribute("data-origin") !== "abroad"){ hqFrom.value = gOut.firstChild.value; }
+      if(!isAbroad && cur.getAttribute("data-origin") === "abroad"){ hqFrom.value = "cairo"; }
+      if(isAbroad) hqMode.value = "stay";
+    });
+    hqFrom.addEventListener("change", function(){
+      var o = hqFrom.options[hqFrom.selectedIndex];
+      if(o.getAttribute("data-origin") === "abroad") hqMode.value = "stay";
+      else if(CITIES[o.value] && CITIES[o.value].travelMin > 300) hqMode.value = "stay";
+    });
+    hq.addEventListener("submit", function(e){
+      e.preventDefault();
+      var opt = hqFrom.options[hqFrom.selectedIndex];
+      var origin = opt.getAttribute("data-origin") || "egypt";
+      plannerStart("hero_quick");
+      trackEvent("hero_quick_plan", {visitor: hqVisitor.value, from: hqFrom.value, mode: hqMode.value});
+      setVisitor(hqVisitor.value, true);
+      setOrigin(origin);
+      document.getElementById("fromCity").value = hqFrom.value;
+      setMode(hqMode.value);
+      var result = buildPlan();
+      result.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+    });
+  }
+
+  /* زرار الموبايل الثابت يستخبى طول ما الهيرو ظاهر عشان ما يغطيش الخطة السريعة */
+  var heroEl = document.getElementById("top");
+  if(heroEl && ("IntersectionObserver" in window)){
+    new IntersectionObserver(function(entries){
+      document.body.classList.toggle("hero-in-view", entries[0].isIntersecting);
+    }, {threshold: 0.15}).observe(heroEl);
+  }
+
+  var placesMore = document.getElementById("placesMore");
+  var placesGridEl = document.getElementById("placesGrid");
+  function expandPlaces(){
+    placesGridEl.classList.remove("is-collapsed");
+    placesMore.parentNode.hidden = true;
+  }
+  if(placesMore){
+    placesMore.addEventListener("click", function(){ expandPlaces(); trackEvent("places_show_all", {}); });
+    Array.prototype.forEach.call(document.querySelectorAll("#placeFilters .chip"), function(b){
+      b.addEventListener("click", function(){ if(b.getAttribute("data-place-filter") !== "all") expandPlaces(); });
+    });
+  }
 
 })();
 </script>
