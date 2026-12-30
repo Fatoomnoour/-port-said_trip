@@ -10,6 +10,9 @@
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#052638" />
 <link rel="canonical" href="https://fatoomnoour.github.io/-port-said_trip/" />
+<link rel="alternate" hreflang="ar" href="https://fatoomnoour.github.io/-port-said_trip/" />
+<link rel="alternate" hreflang="en" href="https://fatoomnoour.github.io/-port-said_trip/en/" />
+<link rel="alternate" hreflang="x-default" href="https://fatoomnoour.github.io/-port-said_trip/" />
 <meta property="og:url" content="https://fatoomnoour.github.io/-port-said_trip/" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -597,6 +600,12 @@ body.hero-in-view .sticky-cta,body.menu-open .sticky-cta{transform:translateY(14
   .place>summary:active .thumb,.place>summary:active .thumb-ph{scale:.96}
   .prog:hover .prog-media img{scale:1}
 }
+
+/* ===== زرار اللغة ===== */
+.lang-link{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.lang-link:hover{border-color:var(--coral);color:var(--coral-d)}
+@media(max-width:1040px){.lang-link{margin-inline-start:auto}.nav .btn{margin-inline-start:0}}
+@media(max-width:520px){.nav-toggle{margin-inline-start:0}}
 </style>
 </head>
 <body>
@@ -609,6 +618,7 @@ body.hero-in-view .sticky-cta,body.menu-open .sticky-cta{transform:translateY(14
     <div class="nav-links" id="navMenu">
       <a href="#planner">المخطط</a><a href="#places">الأماكن</a><a href="#map">الخريطة</a><a href="#programs">البرامج</a><a href="#hotels">الفنادق</a><a href="#food">الأكل</a><a href="#transport">المواصلات</a><a href="#faq">الأسئلة</a>
     </div>
+    <a class="lang-link" href="en/" hreflang="en" lang="en">English</a>
     <a class="btn btn-coral" href="#planner">خطط زيارتك</a>
     <button type="button" class="nav-toggle" id="navToggle" aria-label="افتح القائمة" aria-expanded="false" aria-controls="navMenu">
       <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
