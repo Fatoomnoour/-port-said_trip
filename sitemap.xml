@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ملحوظة: بدّل النطاق إذا تغيّر عنوان GitHub Pages أو أُضيف نطاق مخصص. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://fatoomnoour.github.io/-port-said_trip/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/ferry-port-fouad/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/egypt-square/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/canal-promenade/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/pigeon-square/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/ferial-garden/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/lighthouse-european-quarter/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/heritage-walk/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/salt-mountains/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/port-fouad-villas/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/fish-market/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/arab-quarter/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/misr-street-37/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/de-lesseps-bay/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/montazah-garden/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/corniche-beach/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/military-museum/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/bala-market/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/places/tameer-square/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/trips/one-day/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/trips/family/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://fatoomnoour.github.io/-port-said_trip/trips/stay/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
