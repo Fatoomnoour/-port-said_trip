@@ -15,7 +15,7 @@ const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const dom = new JSDOM(html, {
   runScripts: "dangerously",
   url: BASE,
-  beforeParse(w){ w.matchMedia = () => ({matches:false, addEventListener(){}, addListener(){}}); w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = function(){}; }
+  beforeParse(w){ w.matchMedia = () => ({matches:false, addEventListener(){}, addListener(){}}); w.scrollTo = () => {}; w.requestAnimationFrame = f => setTimeout(f, 0); w.Element.prototype.scrollIntoView = function(){}; }
 });
 const W = dom.window;
 const PLACES = W.PLACES, PROGRAMS = W.PROGRAMS, HOTELS = W.HOTELS, HOTEL_TIERS = W.HOTEL_TIERS, FOODS = W.FOODS;
