@@ -37,6 +37,7 @@
 - بورسعيد في يوم واحد: https://fatoomnoour.github.io/-port-said_trip/trips/one-day/
 - بورسعيد مع العيلة: https://fatoomnoour.github.io/-port-said_trip/trips/family/
 - إقامة يومين أو أكتر: https://fatoomnoour.github.io/-port-said_trip/trips/stay/
+- النسخة الإنجليزي (English version) بنفس المحتوى: https://fatoomnoour.github.io/-port-said_trip/en/ وصفحات الأماكن والرحلات تحت /en/places/ و/en/trips/
 - أي خطة من المخطط ليها لينك بيفتح نفس الخطة، مثال: https://fatoomnoour.github.io/-port-said_trip/?v=family&m=day&f=cairo#planner
 
 ## أكلات وأسماء بورسعيدية

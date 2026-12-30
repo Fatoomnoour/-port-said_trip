@@ -490,6 +490,12 @@ body.hero-in-view .sticky-cta,body.menu-open .sticky-cta{transform:translateY(14
   .prog:hover .prog-media img{scale:1}
 }
 
+/* ===== زرار اللغة ===== */
+.lang-link{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.lang-link:hover{border-color:var(--coral);color:var(--coral-d)}
+@media(max-width:1040px){.lang-link{margin-inline-start:auto}.nav .btn{margin-inline-start:0}}
+@media(max-width:520px){.nav-toggle{margin-inline-start:0}}
+
 /* ===== صفحات فرعية ===== */
 .sub-main{padding-top:4px}
 .crumbs{font-size:14px;color:var(--muted);margin:28px 0 14px}

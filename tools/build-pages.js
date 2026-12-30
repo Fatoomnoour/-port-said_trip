@@ -1,25 +1,54 @@
 /*
   يبني صفحة لكل مكان (places/<slug>/) وصفحات أنواع الرحلات (trips/<type>/)
   من نفس البيانات اللي في index.html، ويطلع assets/site.css من ستايل الصفحة الرئيسية.
+  وكمان يبني النسخة الإنجليزي كلها في en/ من نفس الملفات، بالقاموس tools/i18n/en.json.
   التشغيل:  npm i jsdom@24  ثم  node tools/build-pages.js
 */
 const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
+const { translate } = require("./i18n/i18n.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const BASE = "https://fatoomnoour.github.io/-port-said_trip/";
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
+/* 0) الترجمة: أي جملة عربي مش في القاموس بتتجمع في missing والبناء بيقف */
+const EN = JSON.parse(fs.readFileSync(path.join(__dirname, "i18n/en.json"), "utf8"));
+const missing = new Set();
+function tr(s){
+  let out = translate(s, EN.strings, missing);
+  for(const [a, b] of EN.post) out = out.split(a).join(b);
+  return out;
+}
+
+/* النسخة الإنجليزي من الصفحة الرئيسية: en/index.html */
+function makeEnIndex(src){
+  let s = tr(src);
+  const swap = (a, b) => { if(!s.includes(a)) throw new Error("EN index: not found: " + a); s = s.split(a).join(b); };
+  swap('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
+  swap('<link rel="canonical" href="' + BASE + '" />', '<link rel="canonical" href="' + BASE + 'en/" />');
+  swap('<meta property="og:url" content="' + BASE + '" />', '<meta property="og:url" content="' + BASE + 'en/" />');
+  swap('<meta property="og:locale" content="ar_EG" />', '<meta property="og:locale" content="en_US" />\n<meta property="og:locale:alternate" content="ar_EG" />');
+  swap('"inLanguage":"ar-EG"', '"inLanguage":"en"');
+  swap('href="llms.txt"', 'href="../llms.txt"');
+  swap('<a class="lang-link" href="en/" hreflang="en" lang="en">English</a>', '<a class="lang-link" href="../" hreflang="ar" lang="ar">العربية</a>');
+  s = s.replace(/(["'])assets\//g, "$1../assets/").replace(/hl=ar/g, "hl=en");
+  return s;
+}
+const enHtml = makeEnIndex(html);
+
 /* 1) نشغّل سكريبت الصفحة عشان ناخد البيانات زي ما هي */
-const dom = new JSDOM(html, {
-  runScripts: "dangerously",
-  url: BASE,
-  beforeParse(w){ w.matchMedia = () => ({matches:false, addEventListener(){}, addListener(){}}); w.scrollTo = () => {}; w.requestAnimationFrame = f => setTimeout(f, 0); w.Element.prototype.scrollIntoView = function(){}; }
-});
-const W = dom.window;
-const PLACES = W.PLACES, PROGRAMS = W.PROGRAMS, HOTELS = W.HOTELS, HOTEL_TIERS = W.HOTEL_TIERS, FOODS = W.FOODS;
-if(!PLACES || PLACES.length !== 18) throw new Error("PLACES not loaded");
+function loadData(src, url){
+  const dom = new JSDOM(src, {
+    runScripts: "dangerously",
+    url,
+    beforeParse(w){ w.matchMedia = () => ({matches:false, addEventListener(){}, addListener(){}}); w.scrollTo = () => {}; w.requestAnimationFrame = f => setTimeout(f, 0); w.Element.prototype.scrollIntoView = function(){}; }
+  });
+  const W = dom.window;
+  if(!W.PLACES || W.PLACES.length !== 18) throw new Error("PLACES not loaded");
+  return W;
+}
 
 /* 2) الستايل المشترك */
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
@@ -64,16 +93,22 @@ const subCss = `
 fs.writeFileSync(path.join(ROOT, "assets/site.css"), css.trim() + "\n" + subCss);
 
 /* 3) أدوات */
+function buildSite(L){
+const W = L.W;
+const PLACES = W.PLACES, PROGRAMS = W.PROGRAMS, HOTELS = W.HOTELS, HOTEL_TIERS = W.HOTEL_TIERS, FOODS = W.FOODS;
 const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const mapsUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-const embedUrl = q => "https://maps.google.com/maps?hl=ar&z=15&output=embed&q=" + encodeURIComponent(q);
-const up = "../../";
-const NAV_SVG = html.match(/<span class="fn-mark" aria-hidden="true">[\s\S]*?<\/svg><\/span>/)[0];
+const embedUrl = q => "https://maps.google.com/maps?hl=" + L.lang + "&z=15&output=embed&q=" + encodeURIComponent(q);
+const up = "../../";               // للروابط جوه نفس اللغة
+const A = L.assets;                // لمجلد assets
+const BASE = L.base;
+const src = im => String(im).replace(/^(\.\.\/)+/, ""); // مسار الصورة من غير ../
+const NAV_SVG = L.html.match(/<span class="fn-mark" aria-hidden="true">[\s\S]*?<\/svg><\/span>/)[0];
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const CAT_NAMES = {canal:"القناة وبورفؤاد", heritage:"تراث وتاريخ", food:"أكل وأسواق", family:"عيلة وبحر"};
 
-function page({title, desc, canonical, ogImage, jsonld, body}){
-  return `<!doctype html>
+function page({title, desc, canonical, alt, ogImage, jsonld, body}){
+  const out = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
@@ -85,6 +120,9 @@ function page({title, desc, canonical, ogImage, jsonld, body}){
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#052638" />
 <link rel="canonical" href="${canonical}" />
+<link rel="alternate" hreflang="ar" href="${L.lang === "ar" ? canonical : alt.abs}" />
+<link rel="alternate" hreflang="en" href="${L.lang === "en" ? canonical : alt.abs}" />
+<link rel="alternate" hreflang="x-default" href="${L.lang === "ar" ? canonical : alt.abs}" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="بورسعيد صد رد" />
 <meta property="og:locale" content="ar_EG" />
@@ -93,12 +131,12 @@ function page({title, desc, canonical, ogImage, jsonld, body}){
 <meta property="og:description" content="${esc(desc)}" />
 <meta property="og:image" content="${ogImage}" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg" />
-<link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png" />
+<link rel="icon" type="image/svg+xml" href="${A}assets/favicon.svg" />
+<link rel="apple-touch-icon" href="${A}assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="${up}assets/site.css" />
+<link rel="stylesheet" href="${A}assets/site.css" />
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body>
@@ -108,6 +146,7 @@ function page({title, desc, canonical, ogImage, jsonld, body}){
     <div class="nav-links" id="navMenu">
       <a href="${up}#places">الأماكن</a><a href="${up}#map">الخريطة</a><a href="${up}#programs">البرامج</a><a href="${up}#hotels">الفنادق</a><a href="${up}#transport">المواصلات</a>
     </div>
+    <a class="lang-link" href="${alt.rel}" hreflang="${L.lang === "ar" ? "en" : "ar"}" lang="${L.lang === "ar" ? "en" : "ar"}">${L.lang === "ar" ? "English" : "LANG_AR"}</a>
     <a class="btn btn-coral" href="${up}#planner">خطط زيارتك</a>
     <button type="button" class="nav-toggle" id="navToggle" aria-label="افتح القائمة" aria-expanded="false" aria-controls="navMenu">
       <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -142,24 +181,25 @@ ${body}
 </body>
 </html>
 `;
+  return L.finish(out);
 }
 
 function galleryHtml(p){
   if(!(p.imgs && p.imgs.length)) return "";
-  const slides = p.imgs.map((im,i) => `<img class="${i===0?"active":""}" src="${up}${im[0]}" alt="${esc(im[1])}" ${i===0?'fetchpriority="high"':'loading="lazy"'} style="object-position:${W.imgPos(im[0])}" data-credit="${esc(im[2]||"")}" />`).join("");
+  const slides = p.imgs.map((im,i) => `<img class="${i===0?"active":""}" src="${A}${src(im[0])}" alt="${esc(im[1])}" ${i===0?'fetchpriority="high"':'loading="lazy"'} style="object-position:${W.imgPos(im[0])}" data-credit="${esc(im[2]||"")}" />`).join("");
   const nav = p.imgs.length > 1 ? '<span class="gal-nav">' + p.imgs.map((im,i) => `<button type="button" aria-label="صورة ${i+1}" aria-current="${i===0}">${i+1}</button>`).join("") + "</span>" : "";
   return `<div class="gallery">${slides}${nav}<span class="photo-credit">${esc(p.imgs[0][2]||"")}</span></div>`;
 }
 function thumbHtml(p){
   return (p.imgs && p.imgs.length)
-    ? `<img src="${up}${p.imgs[0][0]}" alt="" loading="lazy" style="object-position:${W.imgPos(p.imgs[0][0])}" />`
+    ? `<img src="${A}${src(p.imgs[0][0])}" alt="" loading="lazy" style="object-position:${W.imgPos(p.imgs[0][0])}" />`
     : `<span class="thumb-ph" aria-hidden="true">${W.PANEL_ICONS[p.panel[2]] || ""}</span>`;
 }
 function placeRows(list){
   return '<ul class="row-list">' + list.map(p => `<li><a href="${up}places/${p.slug}/">${thumbHtml(p)}<span><span class="rl-t">${esc(p.name)}</span><span class="rl-s">${esc(p.area)} · ${esc(p.duration)}</span></span></a></li>`).join("") + "</ul>";
 }
 function write(rel, content){
-  const f = path.join(ROOT, rel, "index.html");
+  const f = path.join(ROOT, L.out, rel, "index.html");
   fs.mkdirSync(path.dirname(f), {recursive:true});
   fs.writeFileSync(f, content);
 }
@@ -169,14 +209,14 @@ PLACES.forEach((p, idx) => {
   const url = BASE + "places/" + p.slug + "/";
   const cats = (p.cats||"").split(" ").filter(Boolean);
   const related = PLACES.filter(o => o !== p && (o.cats||"").split(" ").some(c => cats.includes(c))).slice(0, 5);
-  const img = p.imgs && p.imgs.length ? BASE + p.imgs[0][0] : BASE + "assets/og-image.jpg";
+  const img = p.imgs && p.imgs.length ? L.site + src(p.imgs[0][0]) : L.site + "assets/og-image.jpg";
   const credits = p.imgs && p.imgs.length ? '<p class="credits">الصور من ويكيميديا كومنز: ' + p.imgs.map(im => esc(im[2])).filter((v,i,a)=>a.indexOf(v)===i).join("، ") + "</p>" : "";
   const desc = (p.desc.length > 155 ? p.desc.slice(0, 152).replace(/\s+\S*$/,"") + "…" : p.desc);
   const jsonld = {"@context":"https://schema.org","@graph":[
     {"@type":"TouristAttraction","name":p.name,"description":p.desc,"url":url,
-     "image":(p.imgs||[]).map(im => BASE + im[0]),
-     "address":{"@type":"PostalAddress","streetAddress":p.loc,"addressLocality":/بورفؤاد/.test(p.area)?"بورفؤاد":"بورسعيد","addressCountry":"EG"},
-     "isAccessibleForFree": /^مجانًا/.test(p.cost), "touristType":p.suits},
+     "image":(p.imgs||[]).map(im => L.site + src(im[0])),
+     "address":{"@type":"PostalAddress","streetAddress":p.loc,"addressLocality":/بورفؤاد|Port Fouad/.test(p.area)?"بورفؤاد":"بورسعيد","addressCountry":"EG"},
+     "isAccessibleForFree": /^(مجانًا|Free)/.test(p.cost), "touristType":p.suits},
     {"@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"بورسعيد صد رد","item":BASE},
       {"@type":"ListItem","position":2,"name":"الأماكن","item":BASE+"#places"},
@@ -209,7 +249,7 @@ PLACES.forEach((p, idx) => {
 </div>`;
   write("places/" + p.slug, page({
     title: p.name + " | بورسعيد صد رد",
-    desc, canonical: url, ogImage: img, jsonld, body
+    desc, canonical: url, alt: L.alt("places/" + p.slug + "/"), ogImage: img, jsonld, body
   }));
 });
 
@@ -219,12 +259,12 @@ function timeline(steps){
   return '<ol class="sub-tl">' + steps.map(s => `<li><time>${esc(s[0])}</time>${esc(s[1])}${s[2] ? `<small>${esc(s[2])}</small>` : ""}</li>`).join("") + "</ol>";
 }
 function progRows(list, extra){
-  return '<ul class="row-list">' + list.map(p => `<li><a href="${up}?m=day&amp;i=${p.id}${extra||""}#planner"><img src="${up}${p.img}" alt="" loading="lazy" style="object-position:${W.imgPos(p.img)}" /><span><span class="rl-t">${esc(p.name)}</span><span class="rl-s">${esc(p.forWho)} · من ${esc(p.start)} · ${esc(p.duration)} · ${esc(p.budgetRange)} للفرد</span></span></a></li>`).join("") + "</ul>";
+  return '<ul class="row-list">' + list.map(p => `<li><a href="${up}?m=day&amp;i=${p.id}${extra||""}#planner"><img src="${A}${src(p.img)}" alt="" loading="lazy" style="object-position:${W.imgPos(p.img)}" /><span><span class="rl-t">${esc(p.name)}</span><span class="rl-s">${esc(p.forWho)} · من ${esc(p.start)} · ${esc(p.duration)} · ${esc(p.budgetRange)} للفرد</span></span></a></li>`).join("") + "</ul>";
 }
 function trip({slug, title, h1, lede, desc, img, main, aside, cta, ctaText}){
   const url = BASE + "trips/" + slug + "/";
   const jsonld = {"@context":"https://schema.org","@graph":[
-    {"@type":"WebPage","name":h1,"description":desc,"url":url,"inLanguage":"ar-EG",
+    {"@type":"WebPage","name":h1,"description":desc,"url":url,"inLanguage":L.lang === "ar" ? "ar-EG" : "en",
      "about":{"@type":"TouristDestination","name":"بورسعيد وبورفؤاد"}},
     {"@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"بورسعيد صد رد","item":BASE},
@@ -238,7 +278,7 @@ function trip({slug, title, h1, lede, desc, img, main, aside, cta, ctaText}){
   </div>
 </div>
 <section class="cta-band"><div class="wrap"><h2>${esc(ctaText[0])}</h2><p>${esc(ctaText[1])}</p><a class="btn btn-coral" href="${cta}">${esc(ctaText[2])}</a></div></section>`;
-  write("trips/" + slug, page({title, desc, canonical:url, ogImage: BASE + img, jsonld, body}));
+  write("trips/" + slug, page({title, desc, canonical:url, alt: L.alt("trips/" + slug + "/"), ogImage: L.site + src(img), jsonld, body}));
 }
 
 const classic = prog("classic"), family = prog("family");
@@ -278,19 +318,41 @@ trip({
   h1:"إقامة في بورسعيد", desc:"برنامج إقامة 3 أيام في بورسعيد وبورفؤاد يوم بيوم، مع فنادق مقترحة بأسعار تقريبية لليلة، للجايين من بعيد أو من خارج مصر.",
   lede:"لو جاي من بعيد أو من بره مصر، ليلة أو اتنين يخلوا الزيارة على مهلك بدل صد رد مرهق.",
   img: "assets/img/p37-city-gate-night.webp",
-  main: `<img class="lead-img" src="${up}assets/img/p37-city-gate-night.webp" alt="بوابة على طريق دخول بورسعيد بالليل" /><p class="credits">Hatem Moushir · CC BY-SA 4.0</p><h2>ثلاث أيام، يوم بيوم</h2>` + stayPlan.map((d,i) => `<div class="day-block"><h3>اليوم ${i+1}: ${esc(d.title)}</h3>${d.sub?`<p class="ds">${esc(d.sub)}</p>`:""}${timeline(d.steps)}</div>`).join(""),
+  main: `<img class="lead-img" src="${A}assets/img/p37-city-gate-night.webp" alt="بوابة على طريق دخول بورسعيد بالليل" /><p class="credits">Hatem Moushir · CC BY-SA 4.0</p><h2>ثلاث أيام، يوم بيوم</h2>` + stayPlan.map((d,i) => `<div class="day-block"><h3>اليوم ${i+1}: ${esc(d.title)}</h3>${d.sub?`<p class="ds">${esc(d.sub)}</p>`:""}${timeline(d.steps)}</div>`).join(""),
   aside: `<h2 style="font-size:19px;margin:0 0 10px">فنادق مقترحة</h2><ul class="row-list">` +
     HOTELS.map(h => `<li><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(h.q)}" target="_blank" rel="noopener"><span><span class="rl-t">${esc(h.name)}</span><span class="rl-s">${esc(tierName(h.tier))} · ${esc(h.area)} · ${esc(h.price)}</span></span></a></li>`).join("") +
     `</ul><p class="note" style="margin-top:12px">الأسعار لليلة لشخصين رُصدت في ديسمبر 2026 لليالي يناير 2027، وبتتغير حسب التاريخ والغرفة. اتأكد قبل الحجز.</p>`,
   cta: up + "?m=stay#planner",
   ctaText:["خطة إقامتك على مقاسك","اختار عدد الأيام ومستوى الفندق، وخد البرنامج يوم بيوم والميزانية.","ابدأ خطة الإقامة"]
 });
+}
+
+const AR = loadData(html, BASE);
+const ENW = loadData(enHtml, BASE + "en/");
+buildSite({lang:"ar", W:AR, html, out:"", assets:"../../", base:BASE, site:BASE,
+  alt: rel => ({rel: "../../en/" + rel, abs: BASE + "en/" + rel}), finish: s => s});
+/* النسخة الإنجليزي: نفس الدالة بعد ترجمة نصوصها، والبيانات جاية إنجليزي من en/index.html */
+const buildSiteEn = eval("(" + tr(buildSite.toString()) + ")");
+buildSiteEn({lang:"en", W:ENW, html:enHtml, out:"en", assets:"../../../", base:BASE + "en/", site:BASE,
+  alt: rel => ({rel: "../../../" + rel, abs: BASE + rel}),
+  finish: s => s.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">')
+                    .replace('<meta property="og:locale" content="ar_EG" />', '<meta property="og:locale" content="en_US" />')
+                    .replace("LANG_AR", "العربية")});
+
+if(missing.size){
+  console.error("Missing English for " + missing.size + " Arabic strings (add them to tools/i18n/en.json):");
+  for(const m of missing) console.error("  " + m);
+  process.exit(1);
+}
+fs.mkdirSync(path.join(ROOT, "en"), {recursive:true});
+fs.writeFileSync(path.join(ROOT, "en/index.html"), enHtml);
 
 /* 6) sitemap */
 const today = new Date().toISOString().slice(0,10);
-const urls = [BASE].concat(PLACES.map(p => BASE + "places/" + p.slug + "/"), ["one-day","family","stay"].map(t => BASE + "trips/" + t + "/"));
+const rels = [""].concat(AR.PLACES.map(p => "places/" + p.slug + "/"), ["one-day","family","stay"].map(t => "trips/" + t + "/"));
+const urls = rels.map(r => BASE + r).concat(rels.map(r => BASE + "en/" + r));
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n") + "\n</urlset>\n");
 
-console.log("built", PLACES.length, "place pages, 3 trip pages, sitemap with", urls.length, "urls");
+console.log("built ar + en:", AR.PLACES.length, "place pages and 3 trip pages each, en/index.html, sitemap with", urls.length, "urls");
