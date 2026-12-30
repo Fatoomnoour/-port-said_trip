@@ -103,6 +103,11 @@ const up = "../../";               // للروابط جوه نفس اللغة
 const A = L.assets;                // لمجلد assets
 const BASE = L.base;
 const src = im => String(im).replace(/^(\.\.\/)+/, ""); // مسار الصورة من غير ../
+/* نفس معرّف Google Analytics اللي في الصفحة الرئيسية، عشان صفحات الأماكن والرحلات تتقاس هي كمان */
+const GA_ID = (L.html.match(/var GA_MEASUREMENT_ID = "(G-[A-Z0-9]+)"/) || [])[1];
+const GA_TAG = GA_ID && GA_ID.indexOf("XXXX") === -1
+  ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${GA_ID}");</script>\n`
+  : "";
 const NAV_SVG = L.html.match(/<span class="fn-mark" aria-hidden="true">[\s\S]*?<\/svg><\/span>/)[0];
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const CAT_NAMES = {canal:"القناة وبورفؤاد", heritage:"تراث وتاريخ", food:"أكل وأسواق", family:"عيلة وبحر"};
@@ -138,7 +143,7 @@ function page({title, desc, canonical, alt, ogImage, jsonld, body}){
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="${A}assets/site.css" />
 <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
-</head>
+${GA_TAG}</head>
 <body>
 <nav class="nav" aria-label="التنقل الرئيسي">
   <div class="wrap nav-in">
