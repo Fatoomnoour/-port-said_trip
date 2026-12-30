@@ -445,6 +445,23 @@ body.menu-open .nav-toggle .i-open{display:none}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px))}
+.place-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.page-link{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.map-jump{appearance:none;background:none;border:0;padding:0;font:inherit;font-size:inherit;color:var(--coral-d);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.map-acc{margin-top:28px;border-top:1px solid var(--line)}
+.map-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding:4px 0 24px}
+.map-frame{position:relative;border-radius:14px;overflow:hidden;background:var(--bg);border:1px solid var(--line);aspect-ratio:4/3;min-height:300px}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map-list{list-style:none;margin:0;padding:0;max-height:460px;overflow:auto;border-top:1px solid var(--line)}
+.map-list button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 4px;font:inherit;color:var(--ink);cursor:pointer}
+.map-list button small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.map-list .n{flex:none;width:24px;color:var(--muted);font-variant-numeric:tabular-nums}
+.map-list button[aria-pressed="true"]{color:var(--coral-d)}
+.map-list button[aria-pressed="true"] .n{color:var(--coral-d);font-weight:700}
+.map-list button:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.trip-types{margin:-18px 0 30px;color:var(--muted)}
+.trip-types a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:820px){.map-wrap{grid-template-columns:minmax(0,1fr)}.map-list{max-height:none}.map-frame{aspect-ratio:1/1;min-height:0}}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;font-size:14px;color:var(--muted)}
 footer .f-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-family:"Alexandria";font-weight:600;font-size:16px}
 footer .f-brand .fn-mark{width:30px;height:30px}
@@ -471,7 +488,7 @@ body.hero-in-view .sticky-cta,body.menu-open .sticky-cta{transform:translateY(14
       <span><strong>بورسعيد صد رد</strong><small>بواسطة فاطمة نور</small></span>
     </a>
     <div class="nav-links" id="navMenu">
-      <a href="#planner">المخطط</a><a href="#places">الأماكن</a><a href="#programs">البرامج</a><a href="#hotels">الفنادق</a><a href="#food">الأكل</a><a href="#transport">المواصلات</a><a href="#faq">الأسئلة</a>
+      <a href="#planner">المخطط</a><a href="#places">الأماكن</a><a href="#map">الخريطة</a><a href="#programs">البرامج</a><a href="#hotels">الفنادق</a><a href="#food">الأكل</a><a href="#transport">المواصلات</a><a href="#faq">الأسئلة</a>
     </div>
     <a class="btn btn-coral" href="#planner">خطط زيارتك</a>
     <button type="button" class="nav-toggle" id="navToggle" aria-label="افتح القائمة" aria-expanded="false" aria-controls="navMenu">
@@ -627,6 +644,13 @@ body.hero-in-view .sticky-cta,body.menu-open .sticky-cta{transform:translateY(14
     </div>
     <div class="places is-collapsed" id="placesGrid"></div>
     <div class="places-more"><button type="button" class="btn btn-line" id="placesMore" aria-controls="placesGrid">اعرض الـ18 مكان كلهم</button></div>
+    <details class="acc map-acc" id="map">
+      <summary><span><span class="acc-title">الأماكن على الخريطة</span><span class="acc-sub">اختار مكان يظهر لك مكانه وتشوف اللي حواليه</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="map-wrap">
+        <div class="map-frame"><iframe id="mapFrame" title="خريطة أماكن بورسعيد" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?hl=ar&amp;z=13&amp;output=embed&amp;q=Port%20Said%20Egypt"></iframe></div>
+        <ol class="map-list" id="mapList" aria-label="اختار مكان"></ol>
+      </div>
+    </details>
     <p class="note">الصور من ويكيميديا كومنز برخص حرة، واسم المصور والرخصة على كل صورة.</p>
   </div>
 </section>
@@ -638,6 +662,7 @@ body.hero-in-view .sticky-cta,body.menu-open .sticky-cta{transform:translateY(14
       <h2>ثمانية برامج، لكل مزاج يومه</h2>
       <p>وقت التحرك والمدة وميزانية الفرد والمشي، قبل ما تختار.</p>
     </div>
+    <p class="trip-types">عايز صفحة جاهزة على مقاسك؟ <a href="trips/one-day/">بورسعيد في يوم واحد</a> · <a href="trips/family/">بورسعيد مع العيلة</a> · <a href="trips/stay/">إقامة يومين أو أكتر</a></p>
     <div class="programs" id="programGrid"></div>
     <p class="note">ميزانية البرنامج للفرد داخل بورسعيد وبورفؤاد تقريبًا، من غير مواصلات الانطلاق من محافظتك أو الطيران. الأسعار تقريبية ومحدثة ديسمبر 2026.</p>
   </div>
@@ -813,7 +838,7 @@ body.hero-in-view .sticky-cta,body.menu-open .sticky-cta{transform:translateY(14
 
 <div class="sticky-cta"><a class="btn btn-coral" href="#planner">خطط زيارتك في دقيقة</a></div>
 <script>
-const IMG={i0:"assets/img/p01-eaa774739b.webp",i1:"assets/img/p02-8254f6e81e.webp",i2:"assets/img/p03-240dff5e8e.webp",i3:"assets/img/p04-90906a6328.webp",i4:"assets/img/p05-372890e1db.webp",i5:"assets/img/p06-17fee3ef31.webp",i6:"assets/img/p07-fc7be1a88f.webp",i7:"assets/img/p08-63c3497cb6.webp",i8:"assets/img/p09-ae926cd7d7.webp",i9:"assets/img/p10-1a60375614.webp",i10:"assets/img/p11-1f6a9e7ae4.webp",i11:"assets/img/p12-e60942e1a7.webp",i12:"assets/img/p13-4eab5fa0ad.webp",i13:"assets/img/p14-ca82ddf6a8.webp",i14:"assets/img/p15-247c883ad0.webp",i15:"assets/img/p16-bf93a80389.webp",i16:"assets/img/p17-a4e2b3d66e.webp",i17:"assets/img/p18-a623c6415c.webp",i18:"assets/img/p19-b043a50e2e.webp",i19:"assets/img/p20-a28de04f17.webp",i20:"assets/img/p21-b519975ed3.webp",i21:"assets/img/p22-c20239c14c.webp",i22:"assets/img/p23-a25b2dda84.webp",i23:"assets/img/p24-642d976d25.webp",i24:"assets/img/p25-2e8c8429ca.webp",i25:"assets/img/p26-6c00355d71.webp",i26:"assets/img/p27-30cff0c006.webp",i27:"assets/img/p28-3c0233ad36.webp",i28:"assets/img/p29-d0c9ef411e.webp",i29:"assets/img/p30-49d15e8866.webp",i30:"assets/img/p31-c99f14b31e.webp"};
+const IMG={i0:"assets/img/p01-eaa774739b.webp",i1:"assets/img/p02-8254f6e81e.webp",i2:"assets/img/p03-240dff5e8e.webp",i3:"assets/img/p04-90906a6328.webp",i4:"assets/img/p05-372890e1db.webp",i5:"assets/img/p06-17fee3ef31.webp",i6:"assets/img/p07-fc7be1a88f.webp",i7:"assets/img/p08-63c3497cb6.webp",i8:"assets/img/p09-ae926cd7d7.webp",i9:"assets/img/p10-1a60375614.webp",i10:"assets/img/p11-1f6a9e7ae4.webp",i11:"assets/img/p12-e60942e1a7.webp",i12:"assets/img/p13-4eab5fa0ad.webp",i13:"assets/img/p14-ca82ddf6a8.webp",i14:"assets/img/p15-247c883ad0.webp",i15:"assets/img/p16-bf93a80389.webp",i16:"assets/img/p17-a4e2b3d66e.webp",i17:"assets/img/p18-a623c6415c.webp",i18:"assets/img/p19-b043a50e2e.webp",i19:"assets/img/p20-a28de04f17.webp",i20:"assets/img/p21-b519975ed3.webp",i21:"assets/img/p22-c20239c14c.webp",i22:"assets/img/p23-a25b2dda84.webp",i23:"assets/img/p24-642d976d25.webp",i24:"assets/img/p25-2e8c8429ca.webp",i25:"assets/img/p26-6c00355d71.webp",i26:"assets/img/p27-30cff0c006.webp",i27:"assets/img/p28-3c0233ad36.webp",i28:"assets/img/p29-d0c9ef411e.webp",i29:"assets/img/p30-49d15e8866.webp",i30:"assets/img/p31-c99f14b31e.webp",i31:"assets/img/p32-ferial-garden-gate.webp",i32:"assets/img/p33-beach-tents.webp",i33:"assets/img/p34-beach-ship-building.webp",i34:"assets/img/p35-heritage-balconies.webp",i35:"assets/img/p36-catholic-church.webp",i36:"assets/img/p37-city-gate-night.webp"};
 
 /* بيانات الانطلاق والبرامج والميزانيات الأساسية */
 var CITIES = {
@@ -1004,7 +1029,7 @@ var FOODS = [
 ];
 
 var PLACES = [
- {name:"المعدية وبورفؤاد: من أفريقيا لآسيا", area:"قناة السويس وبورفؤاد", cats:"canal family",
+ {slug:"ferry-port-fouad", name:"المعدية وبورفؤاد: من أفريقيا لآسيا", area:"قناة السويس وبورفؤاد", cats:"canal family",
   imgs:[[IMG.i1,"معدية خضراء تعبر قناة السويس أمام جامع بورفؤاد الكبير","Nicola · ملكية عامة"],
         [IMG.i10,"منظر جوي لجامع بورفؤاد الكبير وشوارع المدينة","Mia · CC BY-SA 4.0"],
         [IMG.i11,"فيلا قديمة بين الأشجار في بورفؤاد","Hatem Moushir · CC BY-SA 4.0"]],
@@ -1012,14 +1037,14 @@ var PLACES = [
   tip:"اطلع سطح المعدية لو متاح، والبس جاكيت في الشتا لأن هوا القناة بيشد.",
   duration:"العبور دقائق، والجولة ساعة لساعتين", cost:"مجانًا للمشاة", best:"النهار والغروب", suits:"الكل، وأول مرة خصوصًا",
   loc:"مرسى المعدية، بورسعيد وبورفؤاد", q:"Port Fouad ferry Port Said"},
- {name:"ساحة مصر وتمثال أم الدنيا", area:"الممشى السياحي، بورسعيد", cats:"heritage family canal",
+ {slug:"egypt-square", name:"ساحة مصر وتمثال أم الدنيا", area:"الممشى السياحي، بورسعيد", cats:"heritage family canal",
   imgs:[[IMG.i12,"تمثال أم الدنيا في ساحة مصر ببورسعيد يحمل قرص الشمس المجنح","Yasserwafiq · CC BY 4.0"],
         [IMG.i6,"مبنى هيئة قناة السويس وقوارب على ضفة القناة","Vyacheslav Argenberg · CC BY 4.0"]],
   desc:"قلب الاحتفال بالمدينة على الممشى: تمثال أم الدنيا وجداريات حفل افتتاح قناة السويس حول القاعدة، وقاعدة ديليسبس والسفن عابرة قدامك. بداية بصرية قوية لأول يوم، خصوصًا قبل الغروب.",
   tip:"لف حوالين القاعدة وشوف الجداريات، وبعدها كمل على الممشى لحد مبنى الهيئة.",
   duration:"30–60 دقيقة", cost:"مجانًا", best:"العصر والغروب", suits:"أول مرة والتصوير والعيلة",
   loc:"ساحة مصر، الممشى السياحي", q:"Egypt Square Port Said Om El Donia"},
- {name:"الممشى السياحي ومبنى هيئة قناة السويس", area:"حي الشرق، بورسعيد", cats:"canal heritage",
+ {slug:"canal-promenade", name:"الممشى السياحي ومبنى هيئة قناة السويس", area:"حي الشرق، بورسعيد", cats:"canal heritage",
   imgs:[[IMG.i9,"مبنى هيئة قناة السويس التاريخي في بورسعيد بقبابه على ضفة القناة","لا روسا · CC BY-SA 3.0"],
         [IMG.i6,"مبنى هيئة قناة السويس وقوارب صيد على ضفة القناة","Vyacheslav Argenberg · CC BY 4.0"],
         [IMG.i13,"سفينة تعبر مدخل قناة السويس عند بورسعيد وبورفؤاد في الخلفية","Hajotthu · CC BY 3.0"]],
@@ -1027,20 +1052,20 @@ var PLACES = [
   tip:"خليها قبل الغروب، وخد قهوة وامش على مهلك بدل ما تعديها بسرعة.",
   duration:"ساعة لساعتين مشي", cost:"مجانًا", best:"العصر والغروب", suits:"أول مرة والتصوير والهدوء",
   loc:"الممشى السياحي، حي الشرق", q:"Suez Canal Authority Building Port Said"},
- {name:"ساحة الحمام في ميدان الشهداء", area:"ميدان الشهداء، بورسعيد", cats:"heritage family",
+ {slug:"pigeon-square", name:"ساحة الحمام في ميدان الشهداء", area:"ميدان الشهداء، بورسعيد", cats:"heritage family",
   imgs:[[IMG.i14,"ميدان الشهداء والمسلة في بورسعيد وسط النخيل","Ahmed.m.hanfy · CC BY-SA 4.0"],
         [IMG.i15,"مسلة ميدان الشهداء في بورسعيد بين صفوف النخيل","Ahmed.m.hanfy · CC BY-SA 4.0"]],
   desc:"المسلة والنصب التذكاري حكاية، وساحة الحمام حكاية تانية ألطف: حمام بينزل على القمح حوالين الميدان وبيعمل مشهد بورسعيدي محبوب في الصور والفيديوهات.",
   tip:"أحلى وقت بعد الفجر وحوالي 4 عصرًا. خد قمح صغير وسيب المكان نضيف.",
   duration:"30–60 دقيقة", cost:"مجانًا، والقمح رمزي", best:"بعد الفجر أو 4 عصرًا", suits:"العيلة والأطفال والتصوير",
   loc:"ميدان الشهداء، بورسعيد", q:"Martyrs Square Port Said pigeons"},
- {name:"حديقة فريال التاريخية", area:"حي الشرق، بورسعيد", cats:"family heritage",
-  panel:["حديقة فريال","خضرة من 1869 في قلب المدينة","garden"],
+ {slug:"ferial-garden", name:"حديقة فريال التاريخية", area:"حي الشرق، بورسعيد", cats:"family heritage",
+  imgs:[[IMG.i31,"بوابة مدخل حديقة فريال في بورسعيد واسمها مكتوب عليها","Hatem Moushir · CC BY-SA 4.0"]],
   desc:"من 1869، جلس على منصاتها ضيوف افتتاح قناة السويس ومنهم الإمبراطورة أوجيني. خضرة وهدوء وأشجار عمرها عقود في قلب المدينة جنب الممشى، محطة راحة مثالية بين الجولات.",
   tip:"حطها بعد الممشى وقبل الغدا، خصوصًا لو معاك أطفال أو عايز تهدى شوية.",
   duration:"45–90 دقيقة", cost:"مجانًا أو رسم رمزي تقريبي", best:"الصبح والعصر", suits:"العيلة والأطفال والهدوء",
   loc:"شارع عكا، حي الشرق", q:"Ferial Garden Port Said"},
- {name:"فنار بورسعيد والحي الإفرنجي", area:"حي الشرق، بورسعيد", cats:"heritage canal",
+ {slug:"lighthouse-european-quarter", name:"فنار بورسعيد والحي الإفرنجي", area:"حي الشرق، بورسعيد", cats:"heritage canal",
   imgs:[[IMG.i16,"فنار بورسعيد القديم بجوار مبنى أثري في الحي الإفرنجي","Michael Tyler · CC BY-SA 2.0"],
         [IMG.i17,"شارع قديم في وسط بورسعيد ببيوت وبلكونات تاريخية","Vyacheslav Argenberg · CC BY 4.0"],
         [IMG.i3,"بلكونات خشبية تراثية على مبنى قديم في بورسعيد","Hatem Moushir · CC BY-SA 4.0"]],
@@ -1048,16 +1073,18 @@ var PLACES = [
   tip:"صور العمارات من الشارع بس، وما تدخلش مباني سكنية.",
   duration:"45 دقيقة لساعة ونص", cost:"مجانًا من الخارج", best:"الصبح أو آخر النهار", suits:"التاريخ والعمارة والتصوير",
   loc:"شارع فلسطين والحي الإفرنجي", q:"Port Said Lighthouse"},
- {name:"جولة تراث: البيت الإيطالي واليوناني وسانت أوجيني", area:"الحي الإفرنجي وحي العرب", cats:"heritage",
+ {slug:"heritage-walk", name:"جولة تراث: البيت الإيطالي واليوناني وسانت أوجيني", area:"الحي الإفرنجي وحي العرب", cats:"heritage",
   imgs:[[IMG.i18,"واجهة كنيسة سانت أوجيني الكاثوليكية في بورسعيد","Hatem Moushir · CC BY-SA 4.0"],
         [IMG.i19,"عمارات بورسعيد القديمة من أمام الكنيسة اليونانية في شارع الثلاثيني","Haytham ewila · CC BY-SA 3.0"],
         [IMG.i20,"عمارة تراثية ببلكونات في شارع أوجيني ببورسعيد","Haytham ewila · CC BY-SA 3.0"],
-        [IMG.i21,"بيت قديم مميز ببلكونات خشبية في بورسعيد","TheEgyptian · CC BY-SA 3.0"]],
+        [IMG.i21,"بيت قديم مميز ببلكونات خشبية في بورسعيد","TheEgyptian · CC BY-SA 3.0"],
+        [IMG.i34,"مبنى تراثي أبيض ببلكونات خشبية طويلة في بورسعيد","Hatem Moushir · CC BY-SA 4.0"],
+        [IMG.i35,"كنيسة النبي الياس للروم الكاثوليك في بورسعيد","Hatem Moushir · CC BY-SA 4.0"]],
   desc:"جولة مشي للحكاية اللي ورا الواجهات: البيت الإيطالي والبيت اليوناني وبيوت قباطين القناة وكنيسة سانت أوجيني وحارة اليهود. بورسعيد هنا مش مدينة قناة بس، دي مدينة جاليات وعمارة وثقافات متداخلة.",
   tip:"امش على مهلك وارفع عينك للبلكونات والتفاصيل، واحترم خصوصية السكان وأماكن العبادة.",
   duration:"ساعة ونص لساعتين ونص", cost:"مجانًا من الخارج", best:"الصبح أو آخر النهار", suits:"التراث والعمارة والتصوير",
   loc:"شارع أوجيني والثلاثيني والحي الإفرنجي", q:"Saint Eugenie Church Port Said Italian House Greek House"},
- {name:"جبال الملح في بورفؤاد", area:"بورفؤاد", cats:"canal family",
+ {slug:"salt-mountains", name:"جبال الملح في بورفؤاد", area:"بورفؤاد", cats:"canal family",
   imgs:[[IMG.i2,"جبل ملح أبيض كبير في بورفؤاد وزوار يصعدونه","Mohamedwardany · CC BY-SA 4.0"],
         [IMG.i22,"زوار على منحدر جبل ملح أبيض في بورفؤاد","Mohamedwardany · CC BY-SA 4.0"],
         [IMG.i7,"قمة جبل ملح في بورفؤاد تحت سماء غائمة","Mohamedwardany · CC BY-SA 4.0"]],
@@ -1065,7 +1092,7 @@ var PLACES = [
   tip:"حذاء مقفول ضروري، وواقي شمس ونضارة لأن انعكاس الأبيض قوي.",
   duration:"ساعة لساعتين", cost:"تقريبًا 5–50 جنيه، اتأكد قبل السفر", best:"بدري 9–11 صباحًا", suits:"التصوير والأصحاب والعيلة",
   loc:"ملاحات بورفؤاد، شرق القناة", q:"Salt Mountains Port Fouad"},
- {name:"فيلا السادات وشوارع فيلات بورفؤاد", area:"بورفؤاد", cats:"canal heritage",
+ {slug:"port-fouad-villas", name:"فيلا السادات وشوارع فيلات بورفؤاد", area:"بورفؤاد", cats:"canal heritage",
   imgs:[[IMG.i11,"فيلا قديمة بين الأشجار في بورفؤاد","Hatem Moushir · CC BY-SA 4.0"],
         [IMG.i23,"مساحة خضراء وفيلا قديمة في بورفؤاد","Hatem Moushir · CC BY-SA 4.0"],
         [IMG.i10,"منظر جوي لجامع بورفؤاد الكبير وشوارع الفيلات","Mia · CC BY-SA 4.0"]],
@@ -1073,61 +1100,63 @@ var PLACES = [
   tip:"اربطها بجبال الملح أو الشاطئ في نفس مشوار ضفة آسيا.",
   duration:"45–90 دقيقة", cost:"مجانًا من الخارج", best:"الصبح والعصر", suits:"الهدوء والعمارة والتصوير",
   loc:"شوارع الفيلات، بورفؤاد", q:"Sadat Villa Port Fouad villas"},
- {name:"سوق السمك الحضاري", area:"حي العرب، بورسعيد", cats:"food family",
+ {slug:"fish-market", name:"سوق السمك الحضاري", area:"حي العرب، بورسعيد", cats:"food family",
   imgs:[[IMG.i4,"بائع سمك وزبائن في سوق سمك بورسعيد","Mohamed kamal 1984 · CC BY-SA 4.0"],
         [IMG.i24,"مراكب صيد راسية في بورسعيد وقت الشروق","Sayed Barakat · GFDL"]],
   desc:"قلب اليوم الغذائي: تشتري السمك بنفسك ويتنضف ويتشوي أو يتقلي أو يتعمل صينية في نفس المكان. الأسعار يومية حسب الصيد، فاسأل عن سعر الكيلو وطريقة الطهي قبل الوزن واتفق على السلطات والإضافات.",
   tip:"التصوير داخل السوق ممكن يكون ممنوع في بعض الأوقات، اسأل قبل ما تصور.",
   duration:"ساعة ونص لساعتين ونص مع الأكل", cost:"250–650 جنيه للفرد تقريبًا", best:"الضهر، وبدري في الويك إند", suits:"عشاق الأكل واللمة",
   loc:"سوق السمك الجديد، حي العرب", q:"Port Said Fish Market"},
- {name:"قهوة الفلاح وحي العرب مقابل الحي الإفرنجي", area:"حي العرب، بورسعيد", cats:"food heritage",
+ {slug:"arab-quarter", name:"قهوة الفلاح وحي العرب مقابل الحي الإفرنجي", area:"حي العرب، بورسعيد", cats:"food heritage",
   imgs:[[IMG.i25,"سوق شعبي وخضار في شوارع بورسعيد القديمة","Hatem Moushir · CC BY-SA 4.0"],
         [IMG.i26,"شارع حيوي في وسط بورسعيد بمبان قديمة","Vyacheslav Argenberg · CC BY 4.0"]],
   desc:"لو الحي الإفرنجي هو وش بورسعيد الأوروبي، حي العرب هو صوتها اليومي: قهوة الفلاح وأسواق وشوارع حية وحكايات أهل المدينة. اقعد على قهوة، اسمع، وامش من غير استعجال.",
   tip:"خليها محطة صباحية قبل سوق السمك، واطلب قهوتك واسأل عن حكاية الشارع.",
   duration:"45–90 دقيقة", cost:"ثمن مشروبك تقريبًا", best:"الصبح والعصر", suits:"الثقافة المحلية والهدوء والتصوير",
   loc:"قهوة الفلاح، حي العرب", q:"El Falah Coffee Port Said Arab Quarter"},
- {name:"شارع مصر 37", area:"بين مكتبة مصر وحديقة المنتزه", cats:"food family",
+ {slug:"misr-street-37", name:"شارع مصر 37", area:"بين مكتبة مصر وحديقة المنتزه", cats:"food family",
   panel:["شارع مصر 37","أكل وترفيه وكيدز إريا في ممشى واحد","food"],
   desc:"ممشى أكل وترفيه وكيدز إريا بين مكتبة مصر وحديقة المنتزه، مناسب لو معاك أطفال أو عايز اختيارات أكل كتير في مكان واحد من غير ما تلف المدينة كلها.",
   tip:"حلو كمحطة عشا خفيف بعد الكورنيش، خصوصًا للعيلة والشلة اللي كل واحد فيها مزاجه مختلف.",
   duration:"ساعة لساعتين", cost:"حسب طلبك، غالبًا 150–450 جنيه للفرد", best:"العصر والمساء", suits:"العيلة والأطفال والأصحاب",
   loc:"شارع مصر 37، بورسعيد", q:"Misr Street 37 Port Said"},
- {name:"ديليسبس باي الجراج", area:"طرح البحر، بورسعيد", cats:"food family",
+ {slug:"de-lesseps-bay", name:"ديليسبس باي الجراج", area:"طرح البحر، بورسعيد", cats:"food family",
   panel:["ديليسبس باي الجراج","وحدات أكل ونافورة وطفطف أطفال","bay"],
   desc:"نسخة أحدث من قعدات طرح البحر: وحدات أكل متنوعة ونافورة وطفطف أطفال حسب التشغيل اليومي. مكان عملي لختام اليوم بعد الغروب، خصوصًا لو كل واحد عايز أكلة مختلفة.",
   tip:"اتأكد من تشغيل الطفطف والوحدات في نفس اليوم، خصوصًا وسط الأسبوع.",
   duration:"ساعة لثلاث ساعات", cost:"200–500 جنيه للفرد تقريبًا", best:"الغروب والمساء", suits:"العيلة والأصحاب وختام اليوم",
   loc:"ديليسبس باي الجراج، طرح البحر", q:"De Lesseps Bay Garage Port Said"},
- {name:"حديقة المنتزه وطرح البحر", area:"طرح البحر، بورسعيد", cats:"family",
+ {slug:"montazah-garden", name:"حديقة المنتزه وطرح البحر", area:"طرح البحر، بورسعيد", cats:"family",
   panel:["المنتزه وطرح البحر","خضرة وقعدة عائلية جنب البحر","park"],
   desc:"محطة العيلة الهادية: خضرة ولعب وقعدة قريبة من الكورنيش وطرح البحر، تكسر إيقاع المعالم والأسواق وتدي الأطفال مساحة يتحركوا فيها.",
   tip:"اربطها بشارع مصر 37 أو ديليسبس باي، وخلي معاك مية وكاب في الصيف.",
   duration:"ساعة لساعتين", cost:"مجانًا أو رسم رمزي تقريبي", best:"العصر وقبل الغروب", suits:"العيلة والأطفال والهدوء",
   loc:"حديقة المنتزه، طرح البحر", q:"El Montazah Garden Port Said Tarh El Bahr"},
- {name:"الكورنيش والشاطئ وغروب القناة", area:"طرح البحر وبورفؤاد", cats:"family canal",
+ {slug:"corniche-beach", name:"الكورنيش والشاطئ وغروب القناة", area:"طرح البحر وبورفؤاد", cats:"family canal",
   imgs:[[IMG.i5,"ممشى بورسعيد على القناة ونخلة تطل على المياه","Hatem Moushir · CC BY-SA 4.0"],
         [IMG.i27,"شاطئ بورسعيد الرملي ومياه البحر المتوسط","Vyacheslav Argenberg · CC BY 4.0"],
         [IMG.i8,"شماسي وكراسي على شاطئ بورسعيد","Hatem Moushir · CC BY-SA 4.0"],
-        [IMG.i28,"ممشى على ضفة القناة في بورسعيد","Hatem Moushir · CC BY-SA 4.0"]],
+        [IMG.i28,"ممشى على ضفة القناة في بورسعيد","Hatem Moushir · CC BY-SA 4.0"],
+        [IMG.i32,"خيم شاطئ مخططة على رمل شاطئ بورسعيد","Hatem Moushir · CC BY-SA 4.0"],
+        [IMG.i33,"مبنى على شكل سفينة فوق البحر وناس على شاطئ بورسعيد","Hatem Moushir · CC BY-SA 4.0"]],
   desc:"آخر اليوم مكانه هنا: مشي على الكورنيش وشاطئ وقعدات طرح البحر وغروب على البحر والقناة. شاطئ بورفؤاد أهدى غالبًا، وشاطئ بورسعيد أقرب للخدمات والقعدات.",
   tip:"الخميس والجمعة زحمة على الشاطئ، فبدري أو وسط الأسبوع أريح.",
   duration:"ساعتين لثلاث ساعات", cost:"مجانًا، والقعدات والأكل حسب اختيارك", best:"الغروب والمساء", suits:"الكل، وختام اليوم خصوصًا",
   loc:"الكورنيش وطرح البحر وشاطئ بورفؤاد", q:"Port Said Corniche Beach De Lesseps Bay"},
- {name:"المتحف الحربي والنصب التذكاري", area:"بورسعيد", cats:"heritage family",
+ {slug:"military-museum", name:"المتحف الحربي والنصب التذكاري", area:"بورسعيد", cats:"heritage family",
   imgs:[[IMG.i29,"مبنى المتحف الحربي وتمثال في ساحته ببورسعيد","Vyacheslav Argenberg · CC BY 4.0"],
         [IMG.i30,"دبابة معروضة في المتحف الحربي ببورسعيد","Vyacheslav Argenberg · CC BY 4.0"]],
   desc:"تاريخ المدينة الباسلة: 1956 و1973 ومقتنيات ودبابات وطائرات في ساحة مفتوحة، وقريب منه النصب التذكاري ومتحف النصر في ميدان الشهداء. المواعيد متضاربة بين المصادر، فزوره صباحًا واتأكد قبلها.",
   tip:"اربطه بساحة الحمام وميدان الشهداء في مشوار تاريخي واحد.",
   duration:"ساعة لساعة ونص", cost:"تذكرة رمزية تقريبية، اتأكد قبل الزيارة", best:"الصبح", suits:"التاريخ والعيلة والأطفال الكبار",
   loc:"شارع 23 يوليو، بورسعيد", q:"Port Said Military Museum"},
- {name:"سوق البالة", area:"جنب سوق السمك، بورسعيد", cats:"food family",
+ {slug:"bala-market", name:"سوق البالة", area:"جنب سوق السمك، بورسعيد", cats:"food family",
   panel:["سوق البالة","لقطات اقتصادية جنب سوق السمك","market"],
   desc:"شوبينج اقتصادي على الطريقة البورسعيدية: ملابس ولقطات بأسعار أقل، وجنب سوق السمك فتقدر تجمعه مع وليمة الضهر في مشوار واحد. محتاج عين صبورة ووقت للفرز.",
   tip:"خد شنطة فاضية وكاش، وافحص القطعة كويس قبل الشراء وفاصل بهدوء.",
   duration:"ساعة لساعتين", cost:"حسب اللقطة وميزانيتك", best:"الضهر والعصر", suits:"الشوبينج الاقتصادي والأصحاب",
   loc:"سوق البالة، جنب سوق السمك", q:"Port Said Bala Market clothes"},
- {name:"ميدان التعمير والفنار الراقص", area:"دخلة محور 30 يونيو، بورسعيد", cats:"canal family",
+ {slug:"tameer-square", name:"ميدان التعمير والفنار الراقص", area:"دخلة محور 30 يونيو، بورسعيد", cats:"canal family",
   panel:["ميدان التعمير","بوابة دخلة بورسعيد والفنار الراقص","gate"],
   desc:"علامة دخلة المدينة من محور 30 يونيو: ميدان التعمير والفنار الراقص بيستقبلوك قبل ما توصل قلب بورسعيد. محطة تصوير سريعة لو جاي بعربية، وبداية رمزية لليوم.",
   tip:"ما توقفش في مكان يعطل المرور، وخلي الصورة من نقطة آمنة أو من العربية.",
@@ -1163,7 +1192,8 @@ var IMG_POS = {
  [IMG.i7]:"50% 52%",[IMG.i23]:"55% 42%",[IMG.i4]:"50% 42%",
  [IMG.i24]:"50% 55%",[IMG.i25]:"42% 45%",[IMG.i26]:"50% 40%",
  [IMG.i5]:"50% 38%",[IMG.i27]:"50% 45%",[IMG.i8]:"50% 42%",
- [IMG.i28]:"50% 45%",[IMG.i29]:"50% 42%",[IMG.i30]:"45% 48%"
+ [IMG.i28]:"50% 45%",[IMG.i29]:"50% 42%",[IMG.i30]:"45% 48%",
+ [IMG.i31]:"62% 40%",[IMG.i32]:"50% 55%",[IMG.i33]:"40% 50%",[IMG.i34]:"50% 40%",[IMG.i35]:"40% 40%",[IMG.i36]:"50% 55%"
 };
 function imgPos(src){ return IMG_POS[src] || "50% 42%"; }
 
@@ -1206,7 +1236,9 @@ PLACES.forEach(function(p){
       (p.tip ? '<p class="place-tip"><b>نصيحة:</b> ' + esc(p.tip) + '</p>' : '') +
       '<dl class="facts"><dt>مدة الزيارة</dt><dd>' + esc(p.duration) + '</dd><dt>التكلفة التقريبية</dt><dd>' + esc(p.cost) + '</dd><dt>أفضل وقت</dt><dd>' + esc(p.best) + '</dd></dl>' +
       '<div class="place-foot"><span class="loc">' + PIN + esc(p.loc) + '</span>' +
-      '<a class="maps-link" href="' + mapsUrl(p.q) + '" target="_blank" rel="noopener" aria-label="لوكيشن ' + esc(p.name) + ' على خرائط جوجل">افتح على خرائط جوجل</a></div>' +
+      '<span class="place-links"><a class="page-link" href="places/' + p.slug + '/">صفحة المكان كاملة</a>' +
+      '<button type="button" class="map-jump" data-slug="' + p.slug + '">شوفه على الخريطة</button>' +
+      '<a class="maps-link" href="' + mapsUrl(p.q) + '" target="_blank" rel="noopener" aria-label="لوكيشن ' + esc(p.name) + ' على خرائط جوجل">افتح على خرائط جوجل</a></span></div>' +
     '</div>';
   var gal = card.querySelector(".gallery");
   if(gal){
@@ -1642,6 +1674,7 @@ function buildPlan(){
     '</div>' +
     '<div class="result-actions">' +
       '<a class="btn btn-wa" id="waShare" target="_blank" rel="noopener">ابعت الخطة واتساب</a>' +
+      '<button type="button" class="btn btn-line" id="copyLink">انسخ لينك الخطة</button>' +
       '<button type="button" class="btn btn-line" id="copyPlan">انسخ الخطة</button>' +
       '<button type="button" class="btn btn-line" id="downloadPlan">نزّل الخطة ملف</button>' +
     '</div>' +
@@ -1665,12 +1698,24 @@ function buildPlan(){
   lines.push("");
   lines.push("الميزانية التقريبية للفرد: " + rangeText(totalPP) + (people > 1 ? " · إجمالي " + peopleText + ": " + rangeText(groupTotal) : ""));
   lines.push("المعدية لبورفؤاد مجانًا للمشاة. الأسعار تقريبية ومحدثة ديسمبر 2026 وتتأكد قبل السفر والحجز.");
+  var shareUrl = planUrl();
+  lines.push("");
+  lines.push("افتح نفس الخطة: " + shareUrl);
   lastPlanText = lines.join("\n");
+  try { history.replaceState(null, "", shareUrl.replace(location.origin, "")); } catch(e) {}
 
   document.getElementById("waShare").href = "https://wa.me/?text=" + encodeURIComponent(lastPlanText);
   trackEvent("plan_complete", {visitor: state.visitor, mode: state.mode, origin: state.origin, from: fromSel.value, people: people, days: days, program: prog.id, budget: state.budget});
   if (window.__setStep) window.__setStep(5);
   document.getElementById("waShare").addEventListener("click", function(){ trackEvent("whatsapp_share", {mode: state.mode, program: prog.id}); });
+  document.getElementById("copyLink").addEventListener("click", function(){
+    var btn = this;
+    function done(){ btn.textContent = "اتنسخ اللينك"; setTimeout(function(){ btn.textContent = "انسخ لينك الخطة"; }, 2600); }
+    trackEvent("plan_link_copy", {mode: state.mode, program: prog.id});
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareUrl).then(done, function(){ fallbackCopy(shareUrl); done(); });
+    } else { fallbackCopy(shareUrl); done(); }
+  });
   document.getElementById("copyPlan").addEventListener("click", function(){
     var btn = this;
     function done(){ btn.textContent = "اتنسخت، الصقها في أي مكان"; setTimeout(function(){ btn.textContent = "انسخ الخطة"; }, 2600); }
@@ -1688,13 +1733,78 @@ function buildPlan(){
   });
   return result;
 }
-function fallbackCopy(){
+function fallbackCopy(text){
   var ta = document.createElement("textarea");
-  ta.value = lastPlanText; ta.style.position = "fixed"; ta.style.opacity = "0";
+  ta.value = typeof text === "string" ? text : lastPlanText; ta.style.position = "fixed"; ta.style.opacity = "0";
   document.body.appendChild(ta); ta.select();
   try { document.execCommand("copy"); } catch(e) {}
   document.body.removeChild(ta);
 }
+/* لينك الخطة: نفس الاختيارات تفتح نفس الخطة */
+function planUrl(){
+  var q = new URLSearchParams();
+  q.set("v", state.visitor); q.set("m", state.mode); q.set("o", state.origin);
+  q.set("f", fromSel.value); q.set("p", String(state.people));
+  if(state.mode === "stay"){ q.set("d", String(state.days)); q.set("h", state.hotel); }
+  q.set("i", state.interest); q.set("b", state.budget);
+  return location.origin + location.pathname + "?" + q.toString() + "#planner";
+}
+function pressChip(boxId, attr, val){
+  var box = document.getElementById(boxId);
+  if(!box) return;
+  Array.prototype.forEach.call(box.children, function(b){ if(b.getAttribute(attr) === val) b.click(); });
+}
+function applyPlanParams(){
+  var q = new URLSearchParams(location.search);
+  if(!(q.has("v") || q.has("m") || q.has("i"))) return false;
+  var v = q.get("v"), m = q.get("m"), o = q.get("o"), f = q.get("f"), i = q.get("i");
+  if(v && VISITORS[v]) setVisitor(v, !(q.has("p") || q.has("i")));
+  if(f && ABROAD[f]) o = "abroad";
+  if(o === "egypt" || o === "abroad"){ if(o !== state.origin) setOrigin(o); }
+  if(f && (CITIES[f] || ABROAD[f])) fromSel.value = f;
+  if(m === "day" || m === "stay") setMode(m);
+  else if(state.origin === "abroad") setMode("stay");
+  var p = parseInt(q.get("p"), 10); if(p) setPeople(p);
+  var d = parseInt(q.get("d"), 10); if(d) setDays(d);
+  if(i && programById(i)) setInterest(i);
+  var b = q.get("b"); if(b && BUDGETS[b]) pressChip("budgetChips", "data-budget", b);
+  var h = q.get("h"); if(h && HOTEL_TIERS[h]) pressChip("hotelChips", "data-hotel", h);
+  buildPlan();
+  trackEvent("plan_link_open", {mode: state.mode, program: state.interest});
+  return true;
+}
+
+/* الخريطة: اختار مكان يظهر على خريطة جوجل */
+var mapFrame = document.getElementById("mapFrame");
+var mapList = document.getElementById("mapList");
+var mapAcc = document.getElementById("map");
+function mapSrc(q){ return "https://maps.google.com/maps?hl=ar&z=15&output=embed&q=" + encodeURIComponent(q); }
+function showOnMap(slug, scroll){
+  var p = null;
+  for(var k = 0; k < PLACES.length; k++) if(PLACES[k].slug === slug) p = PLACES[k];
+  if(!p) return;
+  if(!mapAcc.open) mapAcc.open = true;
+  mapFrame.src = mapSrc(p.q);
+  Array.prototype.forEach.call(mapList.querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-slug") === slug)); });
+  if(scroll) mapAcc.scrollIntoView({behavior:"smooth", block:"start"});
+  trackEvent("map_place", {place: slug});
+}
+PLACES.forEach(function(p, idx){
+  var li = document.createElement("li");
+  li.innerHTML = '<button type="button" data-slug="' + p.slug + '" aria-pressed="false"><span class="n">' + (idx + 1) + '</span><span>' + esc(p.name) + '<small>' + esc(p.area) + '</small></span></button>';
+  li.querySelector("button").addEventListener("click", function(){ showOnMap(p.slug, false); });
+  mapList.appendChild(li);
+});
+mapAcc.addEventListener("toggle", function(){
+  if(mapAcc.open && !mapFrame.getAttribute("src")) mapFrame.src = mapFrame.getAttribute("data-src");
+});
+Array.prototype.forEach.call(document.querySelectorAll(".map-jump"), function(b){
+  b.addEventListener("click", function(){ showOnMap(b.getAttribute("data-slug"), true); });
+});
+function openMapFromHash(){ if(location.hash === "#map" && !mapAcc.open) mapAcc.open = true; }
+window.addEventListener("hashchange", openMapFromHash);
+openMapFromHash();
+
 document.getElementById("plannerForm").addEventListener("submit", function(e){
   e.preventDefault();
   var result = buildPlan();
@@ -1953,6 +2063,12 @@ document.getElementById("plannerForm").addEventListener("submit", function(e){
     Array.prototype.forEach.call(document.querySelectorAll("#placeFilters .chip"), function(b){
       b.addEventListener("click", function(){ if(b.getAttribute("data-place-filter") !== "all") expandPlaces(); });
     });
+  }
+
+  /* لو حد فتح لينك خطة، نبني نفس الخطة */
+  if(applyPlanParams()){
+    var res = document.getElementById("result");
+    if(res && !res.hidden) setTimeout(function(){ res.scrollIntoView({block:"start"}); }, 60);
   }
 
 })();
